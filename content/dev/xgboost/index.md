@@ -1,0 +1,147 @@
+---
+title: "XGBoost"
+date: 2019-01-03T21:32:09+08:00
+categories: ["Machine Learning"]
+draft: false
+---
+
+参考：
+
+> [XGBoost: A Scalable Tree Boosting System](https://arxiv.org/pdf/1603.02754v3.pdf)
+> [XGBoost基本原理](https://juejin.im/post/5a13c9a8f265da43333e0648)
+
+## 1. 正则化学习目标
+
+假定数据集有$n$个样本，每个样本有$m$个特征，$\mathcal{D} = \{ (\boldsymbol{x}_i, y_i) \} (|\mathcal{D}| = n, \boldsymbol{x}_i \in \mathbb{R}^m, y_i \in \mathbb{R})$，并且该数据集属于回归任务，特征值和预测目标都是任意常数。假定用$K$个树构建模型，并且预测结果为所有树的预测结果的和
+
+$$
+\hat{y}_i = \phi(\boldsymbol{x}_i) = \sum^K_{k=1}f_k(\boldsymbol{x}_i), \quad f_k \in \mathcal{F}
+$$
+
+其中$\mathcal{F} = \{ f(\boldsymbol{x}) = w_{q(\boldsymbol{x})} \}(q:\mathbb{R}^m \rightarrow T, w \in \mathbb{R}^T)$，$T$是当前树的叶结点数（我们将叶结点编号），$q$是从样本$\boldsymbol{x}$到叶结点index的映射，即样本$\boldsymbol{x}$落在树的index叶结点上，$w_{q(\boldsymbol{x})}$表示该样本属于的叶结点的权值，我们可以将$f$看作是一棵树的表示函数，其包括两个部分：树的结构函数$q$和树的叶结点权重$w$。
+
+![0](0.png)
+
+XGBoost是由多个决策树相加形成的，考虑增加正则项$\Omega$，则整个模型的优化目标为
+$$
+\mathcal{L}(\phi) = \sum_i l(\hat{y}_i, y_i) + \sum_k \Omega(f_k)
+\\
+\Omega(f) = \gamma T + \frac{1}{2}\lambda ||w||^2
+$$
+
+前半部分是预测值与真实值的误差，后半部分是对树的结构的惩罚，$\Omega$前半部分是对叶结点数的惩罚（避免过拟合严重），后半部分是对叶结点权重的惩罚（$L_2$范数），也就是说XGBoost在回归树的基础上增加了对结点的权重惩罚（回归树结点取样本均值）。
+
+## 2. 决策树梯度上升
+
+我们知道神经网络的反向传播是应用于所有参数的，也就是说神经网络的参数更新是对所有的参数；XGBoost的梯度上升或下降是通过加法实现的，也就是说通过构建下一棵树来实现对当前树的梯度下降，我们在第$t$轮（这里$t$与上面的$k$几乎等价）的优化目标为
+
+$$
+\mathcal{L}^{(t)} = \sum^n_{i=1}l(y_i, \hat{y}_i^{(i-1)} + f_t(\boldsymbol{x}_i)) + \Omega(f_t)
+$$
+
+我们仅考虑加入$f_t$以优化模型，这种做法是贪心的。通过二阶近似$f(x+\bigtriangleup x) = f(x) + f'(x)\bigtriangleup x + \frac{1}{2}f''(x) (\bigtriangleup x)^2$，可以将上式近似表示为
+
+$$
+\mathcal{L}^{(t)} \simeq \sum^n_{i=1}[l(y_i, \hat{y}_i^{(t-1)})+ g_if_t(\boldsymbol{x}_i) + \frac{1}{2}h_if_t^2(\boldsymbol{x}_i)] + \Omega(f_t)
+$$
+
+其中$g_i = \partial_{\hat{y}_i^{(t-1)}}l(y_i, \hat{y}_i^{(t-1)})$，$h_i = \partial^2_{\hat{y}_i^{(t-1)}}l(y_i, \hat{y}_i^{(t-1)})$，本质上就是损失的一阶梯度和二阶梯度，由于我们的目标是最小化$t$轮的误差，所以可以去掉与$f_t$无关的量
+
+$$
+\tilde{\mathcal{L}}^{(t)} = \sum^n_{i=1}[g_if_t(\boldsymbol{x}_i) + \frac{1}{2}h_if_t^2(\boldsymbol{x}_i)] + \Omega(f_t)
+$$
+
+定义$I_j = \{ i|q(\boldsymbol{x}_i) = j \}$为划分到index为$j$的叶结点的样本的index集合（简单来说就是统计落入$j$叶结点的所有样本），那么重写上式为
+
+$$
+\tilde{\mathcal{L}}^{(t)} = \sum^n_{i=1}[g_if_t(\boldsymbol{x}_i) + \frac{1}{2}h_if_t^2(\boldsymbol{x}_i)] + \gamma T + \frac{1}{2}\lambda \sum^T_{j=1}w_j^2
+\\
+= \sum^T_{j=1}[(\sum_{i \in I_j}g_i)w_j + \frac{1}{2}(\sum_{i \in I_j}h_i + \lambda)w_j^2] + \gamma T
+$$
+
+![1](1.png)
+
+上式的两种变形考虑的对象不同，第一个式子考虑每个样本，第二个式子考虑的是当前树的每个叶结点（由于每个样本必定落入某个叶结点，因此考虑叶结点简化了计算过程），通过对$w_j$求偏导数使损失最小
+
+$$
+w^*_j = - \frac{\sum_{i \in I_j} g_i}{\sum_{i \in I_j}h_i + \lambda}
+$$
+
+一般令$G_j = \sum_{i \in I_j} g_i, H_j = \sum_{i \in I_j}h_i$，所以上式为
+
+$$
+w^*_j = - \frac{G_j}{H_j + \lambda}
+$$
+
+将最优$w_j^*$代入到损失函数中，我们得到与树结构$q$相关的损失函数
+$$
+\tilde{\mathcal{L}}^{(t)}(q) = -\frac{1}{2}\sum^T_{j=1}\frac{(\sum_{i \in I_j}g_i)^2}{\sum_{i \in I_j}h_i + \lambda} + \gamma T
+$$
+
+因此上式可以作为衡量当前决策树性能的分数函数，通常用$Obj$表示。
+
+如何确定最优树结构，理论上遍历所有树结构可以得到最小损失，但是很明显实际不可行。通常从一个根结点出发，逐渐增加左右两个分支，令$I_L$和$I_R$分别表示落入到左子树和右子树的样本集，计算损失下降$\mathcal{L}_{split}$
+
+$$
+\mathcal{L}_{split} = \frac{1}{2}[\frac{(\sum_{i \in I_L}g_i)^2}{\sum_{i \in I_L}h_i + \lambda} + \frac{(\sum_{i \in I_R}g_i)^2}{\sum_{i \in I_R}h_i + \lambda} - \frac{(\sum_{i \in I}g_i)^2}{\sum_{i \in I}h_i + \lambda}] - \lambda
+$$
+
+这个式子很好理解，就是`未分支损失-分枝后损失`（$\lambda$系数为1是由于仅增加了一个叶结点），所以这个值越大说明分支效果越好。
+
+## 3. 收缩与特征采样
+
+原文是Shrinkage和Column Subsampling，是两种避免过拟合的策略
+
+* Shrinkage通过参数$\eta$限制新加入的树的权重$w$，目的是为了避免新加入的树性能过强导致后面加入的树没有优化空间，从而避免过拟合；
+* Column Subsampling在随机森林中也使用过，先从当前结点的属性集合中随机选择一个包含k个属性的子集，然后再从这个子集中选择最优属性用于划分。
+
+## 4. 分支划分算法
+
+### 4.1 精确贪心算法
+
+原文是Exact Greedy Algorithm，这个算法在`决策树`连续值处理里面介绍过，通过遍历每个特征，寻找各个特征的最佳划分阈值，最后取能使$\mathcal{L}_{split}$分数最大的特征及阈值。
+
+![2](2.png)
+
+* 在XGBoost上面的介绍中已经说明采用了Column Subsampling策略，因此在确定某一棵树的结构时并不会遍历整个特征集，而在从特征集中采样出一个子集，这里子集的大小为$m$；
+* 需要将第$k$个特征的所有样本按照大小排序后再计算阈值（如果是连续值，排序后取相邻样本的均值作为待定阈值；如果是离散值，那么每次选择其中一个）。
+
+### 4.2 近似算法
+
+Exact Greedy Algorithm存在两个问题：一是遍历大数据集是非常不可取的，二是不可能应用于分布式环境中，因此提出Approximate Algorithm用于解决上述两个问题。
+
+![3](3.png)
+
+相较于Exact Greedy Algorithm遍历所有可能的阈值，在Approximate Algorithm中直接将第$k$个特征的阈值集合$S_k$按百分比分类列出来，形成候选集合，然后类似Exact Greedy Algorithm中找到分数最大值对应的划分方式，按照近似算法得到的结果往往与精确贪心算法相差不大。
+
+### 4.3 加权分位数草图)
+原文是Weighted Quantile Sketch，在近似算法中需要选出候选子集，那么如何以一个相对合理的方式划分出候选子集？定义数据集$\mathcal{D}_k = \{ (x_{1k}, h_1), (x_{2k}, h_2),..., (x_{nk}, h_n) \}$包括第$k$个特征的值$x_k$以及二阶梯度$h$，且按照顺序排列好，则定义排序函数$r_k: \mathbb{R} \rightarrow [0, +\infty)$
+
+$$
+r_k(z) = \frac{1}{\sum_{(x, h) \in \mathcal{D}_k}h} \sum_{(x, h) \in \mathcal{D}_k, x<z} h
+$$
+
+则最佳划分候选子集$\{s_{k1}, s_{k2}, ..., s_{kl}\}$为
+
+$$
+|r_k(s_{k,j}) - r_k(s_{k,j+1})|<\epsilon, \quad s_{k1} = \underset{i}{\min} x_{ik}, s_{kl} = \underset{i}{\max} x_{ik}
+$$
+
+对上式的理解为，若排序后的样本的二阶梯度占所有样本的二阶梯度和的比例小于$\epsilon$，则认为这个区间内的样本属于同一区域，那么我们取这个区域的最大值和最小值作为候选子集的首尾（同样取均值作为划分阈值）。
+
+$\epsilon$是近似因子，一般意味候选子集大小为$\frac{1}{\epsilon}$，也就是说通过控制$\epsilon$的大小我们可以控制候选子集的大小，同时也是划分的精度，从这个角度来看优化目标，我们需要二阶梯度尽可能小的样本作为候选子集，由$w^*_j$计算公式表明样本$\boldsymbol{x}_i$的最优权重可以表示为$\frac{g_i}{h_i}$。我们可以重写第$t$棵树的优化目标为
+
+$$
+\sum^n_{i=1}\frac{1}{2}h_i(f_t(\boldsymbol{x}_i) - \frac{g_i}{h_i})^2 + \Omega(f_t) + constant
+$$
+
+重写后的优化目标将$h_i$视为样本权重，$\frac{g_i}{h_i}$视为真实标签。
+
+### 4.4 稀疏划分
+
+原文是Sparsity-aware Split Finding，在现实任务中会遇到稀疏矩阵的问题，有可能是数据缺失，有可能是数据属于onehot变量，我们需要能处理稀疏数据的方式，一种简单的方式是制定一个默认的方向，当遇到数据缺失时使其具有默认的方向。一般有两种方式设定数据的方向：
+
+* 从数据中学到划分方向，这里参照下图，在计算左子树分支损失时将缺失值的样本作为右子树的集合，在计算右子树分支损失时将缺失值的样本作为左子树的集合；
+* 人为指定方向（或者不采用带有缺失值的数据）。
+
+![4](4.png)

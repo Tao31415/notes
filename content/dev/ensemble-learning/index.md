@@ -1,0 +1,505 @@
+---
+title: "集成学习"
+date: 2019-01-03T21:27:02+08:00
+categories: ["Machine Learning"]
+draft: false
+---
+
+**三个臭皮匠，顶个诸葛亮？**
+
+参考：
+
+> 西瓜书第8章 集成学习
+
+## 1. 个体与集成
+
+集成学习，顾名思义就是多个学习器联合起来完成学习任务，那么问题来了，单个学习器是怎样形成的？这些学习器怎样联合起来？
+
+![0](0.jpg)
+
+如图所示，个体学习器通常由一个现有的学习算法从训练数据中产生，例如C4.5决策树、BP神经网络等，那么有一些定义产生了（虽然没什么用）。
+
+比如，若集成中只包含同种类型的个体学习器，则这样的集成是"同质"的（比如全是决策树或者全是神经网络）。同质集成中的个体学习器称为**基学习器**，相应的算法称为**基学习算法**。
+
+当然集成中也可以包含不同类型的个体学习器，同理叫做"异质"的。异质集成中没有基学习器和基学习算法的概念。
+
+集成学习通过将多个学习器进行结合，常可以获得比单一学习器显著优越的泛化性能（传说中的`三个臭皮匠，顶个诸葛亮`）。而且许多集成学习研究是针对于**弱学习器**（泛化性能略优于随机猜测的学习器，比如二分类准确度略高于50%），我觉得这是因为在现实任务中获得单一的极强泛化性能的学习器是非常困难（这里应该包括训练过程和数据获取难度），但是获得一个性能不那么强的学习器往往需要的成本会小很多，然后我们再根据数据类型，训练出多个类似的弱学习器，通过集成策略（比如投票）作为最终模型，那么成本降下来了，而且性能也还可以，所以这个能称为研究的方向。当然了，在实际问题中能够轻易得到强学习器，还是会使用强学习器作为个体学习器的，毕竟`强强联手`。
+
+对于每个个体学习器而言，它必须满足一定的基础条件，否则它就会拖后腿（比如三个臭皮匠中有个混子，那就很难受了），所以第一个是**准确性**，即学习器不能太坏（二分类低于50%那就是个混子还会拖后腿），另一个是**多样性**，即学习器间具有差异（简单来说就是各个学习器考虑问题的方向不同，如果相同了，那不就是抄袭吗），综合起来四个字**好而不同**。
+
+---
+
+*集成学习性能证明*
+
+考虑二分类问题$y \in \{ -1, +1 \}$和真实函数$f$，假定基学习器的错误率为$\epsilon$，即对每个基学习器$h_i$有
+$$
+P(h_i(\boldsymbol{x}) \neq f(\boldsymbol{x})) = \epsilon
+$$
+
+假设集成策略为简单投票法结合$T$个基学习器，超过半数原则
+
+$$
+H(\boldsymbol{x}) = sign(\sum^T_{i=1}h_i(\boldsymbol{x}))
+$$
+
+假设基学习器的错误率相互独立，则集成的错误率为
+
+$$
+P(H(\boldsymbol{x}) \neq f(\boldsymbol{x})) = \sum^{\left \lfloor T/2 \right \rfloor}_{k=0}\binom{T}{k}(1-\epsilon)^k\epsilon^{T-k}
+\\
+\leqslant \exp(-\frac{1}{2}T(1-2\epsilon)^2)
+$$
+
+上式表明，随着$T$增大，集成的错误率指数级下降，最终趋向于0。
+
+注意，这个式子的前提是基学习器的错误率相互独立，也就是说每个基学习器考虑问题的方向不能有任何交叉（比如决策树之间的判定条件必须不同，选择的最优特征不同），显然很不现实，所以如何产生并结合好而不同的个体学习器，恰是集成学习研究的核心。
+
+根据个体学习器的生成方式，目前的集成学习方法大致可分为两大类：
+
+1. 个体学习器间存在强依赖关系、必须串行生成的序列化方法，代表`Boosting`；
+2. 个体学习器间不存在强依赖关系、可同时生成的并行化方法，代表`Bagging`和`随机森林`。
+
+## 2. Boosting
+
+Boosting算法工作机制：
+
+1. 根据初始训练集训练出一个基学习器
+2. 根据基学习器的表现对训练样本分布进行调整，使得先前基学习器错判的样本在后续受到更多关注
+3. 基于调整后的样本分布来训练下一个基学习器
+4. 判断基学习器数目是否达到指定的值$T$，未达到则返回第2步，否则将这$T$个基学习器进行加权结合
+
+Boosting族算法中最著名的是AdaBoost，其中$y_i \in \{ -1, +1 \}$，$f$是真实函数。
+
+![2](2.png)
+
+AdaBoost算法有多种推导方式，比较容易理解的是基于"加性模型"
+$$
+H(\boldsymbol{x}) = \sum^T_{t=1}\alpha_th_t(\boldsymbol{x})
+$$
+
+来最小化指数损失函数
+
+$$
+l_{\exp}(H|\mathcal{D}) = \mathbb{E}_{\boldsymbol{x} \sim \mathcal{D}}[e^{-f(\boldsymbol{x})H(\boldsymbol{x})}]
+$$
+
+对于二分类$y_i \in \{ -1, +1 \}$来说，损失函数可以有`0-1损失`、`Logistic loss`、`Hinge loss`、`指数损失(Exponential loss)`、`modified Huber loss`，这里选择指数损失的原因推导如下：
+
+若$H(\boldsymbol{x})$能令指数损失最小化，则考虑上式对$H(\boldsymbol{x})$的偏导数
+
+$$
+\frac{\partial l_{\exp}(H|\mathcal{D})}{\partial H(\boldsymbol{x})} = -e^{-H(\boldsymbol{x})} P(f(\boldsymbol{x}) = 1|\boldsymbol{x}) + e^{H(\boldsymbol{x})} P(f(\boldsymbol{x}) = -1|\boldsymbol{x})
+$$
+
+令上式为0，解得
+
+$$
+H(\boldsymbol{x}) = \frac{1}{2}\ln\frac{P(f(\boldsymbol{x}) = 1|\boldsymbol{x})}{P(f(\boldsymbol{x}) = -1|\boldsymbol{x})}
+$$
+
+因此有
+
+$$
+sign(H(\boldsymbol{x})) = sign(\frac{1}{2}\ln\frac{P(f(\boldsymbol{x}) = 1|\boldsymbol{x})}{P(f(\boldsymbol{x}) = -1|\boldsymbol{x})})
+\\
+= \left\{\begin{matrix}
+1, \quad P(f(\boldsymbol{x}) = 1|\boldsymbol{x}) > P(f(\boldsymbol{x}) = -1|\boldsymbol{x})\\
+-1, \quad P(f(\boldsymbol{x}) = 1|\boldsymbol{x}) < P(f(\boldsymbol{x}) = -1|\boldsymbol{x})
+\end{matrix}\right.
+\\
+= \underset{y\in \{ -1, 1 \}}{\arg \max} P(f(\boldsymbol{x}) = y|\boldsymbol{x})
+$$
+
+也就是说$sign(H(\boldsymbol{x}))$达到了贝叶斯最优错误率。换言之，指数损失函数最小化等价于分类错误率最小化；也就是说，`指数损失`函数是分类任务原本`0-1损失`函数的一致替代损失函数。而且指数损失函数有更好的数学性质，因此用它作为优化目标。
+
+* 样本分布$\mathcal{D}_t$即各个样本的权值（这里相当于各个样本出现的概率），那么所有样本的权值的和必定为1；
+* 基于分布$\mathcal{D}_t$从数据集$D$中训练出分类器$h_t$，即按照决策树的方式生成，比如信息增益，需要的参数如样本概率就对应样本权值分布；
+* 如果误差大于0.5，那么放弃这个分类器，并且训练过程停止，因为明显拖后腿，此时样本分布出现了问题，后面提到的"重采样法"可以解决；
+* 分类器权重$\alpha_t = \frac{1}{2}\ln(\frac{1-\epsilon_t}{\epsilon_t}) > 0$，显然，错误率越小，分类器权重越大，权重计算方式证明如下；
+* 针对某个样本来说，若当前分类器能正确分类此样本，那么此样本的权重减小（乘以$\exp(-\alpha_t)$），若当前分类器不能正确分类此样本，那么此样本的权重增加（乘以$\exp(\alpha_t)$），两种做法都进行了规范化，样本权重计算方式证明如下。
+
+---
+
+分类器权重$\alpha_t$公式证明
+
+当基学习器$h_t$基于分布$\mathcal{D}_t$产生后，该基学习器的权重$\alpha_t$应使得$\alpha_th_t$最小化指数损失函数
+
+$$
+l_{\exp}(\alpha_th_t|\mathcal{D}_t) = \mathbb{E}_{\boldsymbol{x} \sim \mathcal{D}_t}[e^{-f(\boldsymbol{x})\alpha_th_t(\boldsymbol{x})}]
+\\
+= \mathbb{E}_{\boldsymbol{x} \sim \mathcal{D}_t}[e^{-\alpha_t}\mathbb{I}(f(\boldsymbol{x}) = h_t(\boldsymbol{x})) + e^{\alpha_t}\mathbb{I}(f(\boldsymbol{x}) \neq h_t(\boldsymbol{x}))]
+\\
+= e^{-\alpha_t}P_{\boldsymbol{x} \sim\mathcal{D}_t}(f(\boldsymbol{x}) = h_t(\boldsymbol{x})) + e^{\alpha_t}P_{\boldsymbol{x} \sim\mathcal{D}_t}(f(\boldsymbol{x}) \neq h_t(\boldsymbol{x}))
+\\
+= e^{-\alpha_t}(1-\epsilon_t) + e^{\alpha_t}\epsilon_t
+\\
+\mathbb{I}指示函数，真取1，假取0
+$$
+
+其中$\epsilon_t = P_{\boldsymbol{x}\sim \mathcal{D}_t}(h_t(\boldsymbol{x}) \neq f(\boldsymbol{x}))$，考虑指数损失函数的导数
+
+$$
+\frac{\partial l_{\exp}(\alpha_th_t|\mathcal{D}_t)}{\partial \alpha_t} = -e^{-\alpha_t}(1-\epsilon_t) + e^{\alpha_t}\epsilon_t
+$$
+
+令上式为0，解得
+
+$$
+\alpha_t = \frac{1}{2} \ln (\frac{1-\epsilon_t}{\epsilon_t})
+$$
+
+证毕
+
+---
+
+样本权重更新公式证明
+
+AdaBoost算法在获得$H_{t-1}$之后样本分布将进行调整，使得下一轮的基学习器$h_t$能纠正$H_{t-1}$的一些错误，即最小化
+
+$$
+l_{\exp}(H_{t-1} + h_t|\mathcal{D}) = \mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}}[e^{-f(\boldsymbol{x})(H_{t-1}(\boldsymbol{x})+h_t(\boldsymbol{x}))}]
+\\
+= \mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}}[e^{-f(\boldsymbol{x})H_{t-1}(\boldsymbol{x})}e^{-f(\boldsymbol{x})h_t(\boldsymbol{x})}]
+$$
+
+*注意这里没有用$\alpha_th_t$是因为在循环过程中是不需要使用分类器权重，我们在最后输出模型时才使用了基学习器权重$\alpha_t$*
+
+又因为$f^2(\boldsymbol{x}) = h_t^2(\boldsymbol{x}) = 1$，后半部分的泰勒展开式近似为
+
+$$
+l_{\exp}(H_{t-1} + h_t|\mathcal{D}) \simeq \mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}}[e^{-f(\boldsymbol{x})H_{t-1}(\boldsymbol{x})}(1- f(\boldsymbol{x})h_t(\boldsymbol{x}) + \frac{f^2(\boldsymbol{x})h^2_t(\boldsymbol{x})}{2})]
+\\
+= \mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}}[e^{-f(\boldsymbol{x})H_{t-1}(\boldsymbol{x})}(1- f(\boldsymbol{x})h_t(\boldsymbol{x}) + \frac{1}{2})]
+$$
+
+于是理想的基学习器
+
+$$
+h_t(\boldsymbol{x}) = \underset{h}{\arg \min} l_{\exp}(H_{t-1} + h|\mathcal{D})
+\\
+= \underset{h}{\arg \min} \mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}}[e^{-f(\boldsymbol{x})H_{t-1}(\boldsymbol{x})}(1- f(\boldsymbol{x})h(\boldsymbol{x}) + \frac{1}{2})]
+\\
+= \underset{h}{\arg \max} \mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}}[e^{-f(\boldsymbol{x})H_{t-1}(\boldsymbol{x})} f(\boldsymbol{x})h(\boldsymbol{x})]
+\\
+= \underset{h}{\arg \max} \mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}}[\frac{e^{-f(\boldsymbol{x})H_{t-1}(\boldsymbol{x})}}{\mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}}[e^{-f(\boldsymbol{x})H_{t-1}(\boldsymbol{x})}]} f(\boldsymbol{x})h(\boldsymbol{x})]
+$$
+
+注意到$\mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}}[e^{-f(\boldsymbol{x})H_{t-1}(\boldsymbol{x})}]$是一个常数，所以被除也不影响结果。令$\mathcal{D}_t$表示一个分布
+
+$$
+\mathcal{D}_t(\boldsymbol{x}) = \frac{\mathcal{D}(\boldsymbol{x})e^{-f(\boldsymbol{x})H_{t-1}(\boldsymbol{x})}}{\mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}}[e^{-f(\boldsymbol{x})H_{t-1}(\boldsymbol{x})}]}
+$$
+
+根据数学期望的定义，这等价于令
+
+$$
+h_t(\boldsymbol{x}) = \underset{h}{\arg \max} \mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}}[\frac{e^{-f(\boldsymbol{x})H_{t-1}(\boldsymbol{x})}}{\mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}}[e^{-f(\boldsymbol{x})H_{t-1}(\boldsymbol{x})}]} f(\boldsymbol{x})h(\boldsymbol{x})]
+\\
+= \underset{h}{\arg \max} \mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}_t}[f(\boldsymbol{x})h(\boldsymbol{x})]
+$$
+
+由$f(\boldsymbol{x})h(\boldsymbol{x}) \in \{-1, 1\}$，有
+
+$$
+f(\boldsymbol{x})h(\boldsymbol{x}) = 1- 2\mathbb{I}(f(\boldsymbol{x}) \neq h(\boldsymbol{x}))
+$$
+
+则理想的基学习器
+
+$$
+h_t(\boldsymbol{x}) = \underset{h}{\arg \max} \mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}_t} [\mathbb{I}(f(\boldsymbol{x}) \neq h(\boldsymbol{x}))]
+$$
+
+由此可见，理想的$h_t$将在分布$\mathcal{D}_t$下最小化分类误差。因此弱分类器将基于分布$\mathcal{D}_t$来训练，且分类误差应小于0.5。考虑到$\mathcal{D}_t$和$\mathcal{D}_{t+1}$的关系，有
+
+$$
+\mathcal{D}_{t+1}(\boldsymbol{x}) = \frac{\mathcal{D}(\boldsymbol{x})e^{-f(\boldsymbol{x})H_t(\boldsymbol{x})}}{\mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}}[e^{-f(\boldsymbol{x})H_t(\boldsymbol{x})}]}
+\\
+= \frac{\mathcal{D}(\boldsymbol{x})e^{-f(\boldsymbol{x})H_{t-1}(\boldsymbol{x})}e^{-f(\boldsymbol{x})\alpha_th_t(\boldsymbol{x})}}{\mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}}[e^{-f(\boldsymbol{x})H_t(\boldsymbol{x})}]}
+\\
+= \mathcal{D}_t(\boldsymbol{x}) \cdot e^{-f(\boldsymbol{x})\alpha_th_t(\boldsymbol{x})} \frac{\mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}}[e^{-f(\boldsymbol{x})H_{t-1}(\boldsymbol{x})}]}{\mathbb{E}_{\boldsymbol{x}\sim \mathcal{D}}[e^{-f(\boldsymbol{x})H_t(\boldsymbol{x})}]}
+$$
+
+*注意这里将$H_t$分解为$H_{t-1}$和$\alpha_th_t$，是因为递归式已经将$H_t$作为最优解，即输出模型，所以需要加上基学习器权重*
+
+证毕
+
+---
+
+通过上面的证明，我们会发现Boosting算法的关键是更新样本权重然后生成新的基学习器，在上面的算法中使用的是"重赋权法"；在某些任务中，基学习算法不支持带权样本，则需要通过"重采样法"来处理，根据样本分布对训练集进行重新采样，再用重采样得到的样本集对基学习器进行训练。一般而言，这两种方式没有显著的优劣区别。
+
+需要注意的是，之前设置了0.5误差阈值，一旦条件不满足，则当前基学习器即被抛弃，且学习过程停止，若采用"重采样法"，则可获得"重启动"机会以避免训练过早停止。
+
+**问题：当t=1，初始化分布为均分时，若第一个基学习器误差超过0.5，重采样法的样本分布从何而来**
+
+从偏差-方差分解的角度看，Boosting主要关注降低偏差，因此Boosting能基于泛化性能相当弱的学习器构建出很强的集成。
+
+## 3. Bagging与随机森林
+
+Boosting算法通过样本分布更新产生差异化，从而形成不同的基学习器，它是串行的，使用了全部的训练样本；Bagging与随机森林算法形成基学习器的方式是并行的，因此每个基学习器的训练数据集需要进行设计从而产生差异，一种简单的方式是根据不同的分布对完整数据集进行采样，每一个分布对应一个基学习器，这样就产生了差异，但是也会导致训练过程仅使用了一部分数据，效果不好。为了解决这个问题，可以考虑使用相互有交叠的采样子集。
+
+### 3.1 Bagging
+
+Bagging算法基于**自助采样法**进行随机采样，一个样本在$m$次采样中始终不会被取到的概率是
+
+$$
+\underset{m \rightarrow \infty}{\lim} (1 - \frac{1}{m})^m = \frac{1}{e} \approx 0.368
+$$
+
+也就是说，初始训练集中约有63.2%的样本出现在采样集中。
+
+那么采样出$T$个含有$m$个样本的采样集，基于每个采样集训练出一个基学习器，再将这些基学习器集成，这就是Bagging算法的基本流程。Bagging集成策略对于分类任务通常是简单投票法，对于回归任务通常是简单平均法。若票数相同，最简单的是随机选择一个，也可以进一步考察学习器投票的置信度来确定。
+
+![3](3.png)
+
+Bagging的计算复杂度与训练一个学习器的复杂度同阶，而且由于可以并行训练，所以Bagging是一个很高效的集成学习算法。与标准AdaBoost算法只适用于二分类任务不同（AdaBoost变体可以处理多分类或者回归任务），Bagging能不经修改地用于多分类、回归等任务。)
+值得一提的是，自助采样法还给Bagging带来了另一个优点：剩下36.8%地样本可用作验证集来对泛化性能进行"包外估计"。令$D_t$表示$h_t$实际使用地训练样本集，令$H^{oob}(\boldsymbol{x})$表示对样本$\boldsymbol{x}$地包外预测，有
+
+$$
+H^{oob}(\boldsymbol{x}) = \underset{y \in \mathcal{Y}}{\arg \max} \sum^T_{t=1}\mathbb{I}(h_t(\boldsymbol{x})=y) \cdot \mathbb{I}(\boldsymbol{x} \notin D_t)
+$$
+
+则Bagging泛化误差地包外估计为
+
+$$
+\epsilon^{oob} = \frac{1}{|D|}\sum_{(\boldsymbol{x}, y)\in D}\mathbb{I}(H^{oob}(\boldsymbol{x}) \neq y)
+$$
+
+包外估计的其他用途：
+
+* 当基学习器是决策树时，可以使用包外样本来辅助剪枝；
+* 用于估计决策树中各结点的后验概率以辅助对零训练样本结点的处理；
+* 当基学习器时神经网络时，可使用包外样本来辅助早期停止以减小过拟合。
+
+从偏差-方差分解的角度看，Bagging主要关注降低方差，因此它在不剪枝决策树、神经网络等易受样本扰动的学习器上效用更为明显。
+
+### 3.2 随机森林
+
+随机森林RF是Bagging的一个扩展变体。
+
+随机森林有两个特点：
+
+1. 基学习器是决策树；
+2. 对基决策树的每个结点，先从该结点的属性集合中随机选择一个包含k个属性的子集，然后再从这个子集中选择最优属性用于划分。
+
+若令$k=d$，则基决策树的构建与传统决策树相同；若令$k=1$，则是随机选择一个属性用于划分；一般情况，推荐值$k = \log_2d$
+
+![4](4.png)
+
+随机森林的训练效率常优于Bagging，显然是因为Bagging选择最优属性考虑的是所有属性而随机森林考虑某一个随机属性集。
+
+## 4. 结合策略
+
+学习器结合的三个好处：
+
+1. 拟合更大的假设空间，增加泛化性能；
+2. 避免局部极小点；
+3. 扩大假设空间。
+
+![5](5.png)
+假定集成包含$T$个基学习器$\{ h_1, h_2,...,h_T \}$，其中$h_i$在示例$\boldsymbol{x}$上的输出为$h_i(\boldsymbol{x})$
+
+### 4.1 平均法
+
+对数值型输出$h_i(\boldsymbol{x}) \in \mathbb{R}$
+
+* 简单平均法
+
+$$
+H(\boldsymbol{x}) = \frac{1}{T} \sum^T_{i=1}h_i(\boldsymbol{x})
+$$
+
+* 加权平均法
+
+$$
+H(\boldsymbol{x}) =  \sum^T_{i=1}w_ih_i(\boldsymbol{x})
+$$
+
+其中$w_i$是个体学习器$h_i$的权重，通常要求$w_i \geqslant 0, \sum^T_{i=1}w_i = 1$，权重一般从训练数据中学习而得（比如权重大小与个体学习器误差大小成反比），实验和应用显示，加权并不一定优于简单平均法。一般而言，在个体学习器性能差异较大时宜使用加权平均法，否则简单平均法。
+
+### 4.2 投票法
+
+对分类任务来说，总计$N$个类别$\{ c_1,c_2,...,c_N \}$，$h_i$在样本$\boldsymbol{x}$上的预测输出表示为一个$N$维向量$(h_i^1(\boldsymbol{x});h_i^2(\boldsymbol{x});...;h_i^N(\boldsymbol{x}))$
+
+* 绝对多数投票法，超过半数
+
+$$
+H(\boldsymbol{x}) = \left\{\begin{matrix}
+c_j, \quad if \quad \sum^T_{i=1}h_i^j(\boldsymbol{x}) > 0.5\sum^N_{k=1}\sum^T_{i=1}h_i^k(\boldsymbol{x}) \\
+reject, \quad otherwise
+\end{matrix}\right.
+$$
+
+* 相对多数投票法，得票最多（多个则随机选取）
+
+$$
+H(\boldsymbol{x}) = c_{\underset{j}{\arg \max}\sum^T_{i=1}h_i^j(\boldsymbol{x})}
+$$
+
+* 加权投票法，$w_i$定义同上文
+
+$$
+H(\boldsymbol{x}) = c_{\underset{j}{\arg \max}\sum^T_{i=1}w_ih_i^j(\boldsymbol{x})}
+$$
+
+在现实任务中，个体学习器产生的结果$h_i^j(\boldsymbol{x})$可能是不同类型的：
+
+* 类标记：$h_i^j(\boldsymbol{x}) \in \{0, 1\}$，类似于onehot变量；
+* 类概率：$h_i^j(\boldsymbol{x}) \in [0, 1]$，类似于softmax输出。
+
+不同类型的输出不可混用，若使用类概率需要规范化，使用类概率往往性能优于类标记；不同类型的基学习器输出的概率不能直接进行比较，需要转换为类标记然后再投票。
+
+### 4.3 学习法
+
+Stacking是学习法的典型代表。这里个体学习器被称为初级学习器，用于结合的学习器称为次级学习器或元学习器。
+
+Stacking先从初始数据集训练出初级学习器，然后"生成"一个新的数据集用于训练次级学习器。新的数据集中，初级学习器的输出被当作样例输入特征，而初始样本的标记仍被当作样例标记。初级学习器可以是同质也可以是异质的。
+
+![6](6.png)
+
+注意
+
+* 训练阶段，次级训练集是利用初级学习器产生的，若直接用初级学习器的训练集来产生次级训练集，则过拟合风险较大（在相对正确的基础上更加正确）；
+* 一般通过交叉验证法或留一法，用初级学习器未使用的样本来产生次级学习器的训练样本。
+
+次级学习器的输入属性表示和次级学习算法对Stacking集成的泛化性能有很大影响。有研究表明，将初级学习器的输出类概率作为次级学习器的输入属性，用多响应线性回归MLR作为次级学习算法的效果较好，在MLR中使用不同的属性集更佳。
+
+MLR是基于线性回归的分类器，它对每个类别分别进行线性回归，属于该类的训练样例所对应的输出被置为1，其他类置为0；测试示例将被分给输出值最大的类。
+
+贝叶斯模型平均BMA基于后验概率来为不同模型赋予权重，可视为加权平均法的一种特殊实现。理论上来说，若数据生成模型在当前考虑的模型中，且数据噪声很少，则BMA不差于Stacking；然而，在现实应用中无法保证数据生成模型一定在当前考虑的模型中，因此Stacking通常优于BMA。
+
+## 5. 多样性
+
+### 5.1 误差-分歧分解
+
+假定个体学习器通过加权平均法结合产生的集成来完成回归学习任务$f: \mathbb{R}^d \rightarrow \mathbb{R}$。则单个学习器$h_i$的"分歧"定义为
+$$
+A(h_i|\boldsymbol{x}) = (h_i(\boldsymbol{x}) - H(\boldsymbol{x}))^2
+$$
+
+集成的"分歧"为
+
+$$
+\bar{A}(h|\boldsymbol{x}) = \sum^T_{i=1} w_i A(h_i|\boldsymbol{x})
+\\
+= \sum^T_{i=1} w_i(h_i(\boldsymbol{x}) - H(\boldsymbol{x}))^2
+$$
+
+个体学习器$h_i$和集成$H$的平方误差分别为
+
+$$
+E(h_i|\boldsymbol{x}) = (f(\boldsymbol{x}) - h_i(\boldsymbol{x}))^2
+\\
+E(H|\boldsymbol{x}) = (f(\boldsymbol{x}) - H(\boldsymbol{x}))^2
+$$
+
+令$\bar{E}(h|\boldsymbol{x}) = \sum^T_{i=1} w_i \cdot E(h_i|\boldsymbol{x})$表示个体学习器误差的加权均值，有
+
+$$
+\bar{A}(h|\boldsymbol{x}) = \sum^T_{i=1}w_i E(h_i|\boldsymbol{x}) - E(H|\boldsymbol{x})
+\\
+= \bar{E}(h|\boldsymbol{x}) - E(H|\boldsymbol{x})
+$$
+
+很显然，配方法化简得到上式。
+
+上式对所有样本$\boldsymbol{x}$均成立，令$p(\boldsymbol{x})$表示样本的概率密度，则在全样本上有
+
+$$
+\sum^T_{i=1}w_i \int A(h_i|\boldsymbol{x})p(\boldsymbol{x})d\boldsymbol{x}  = \sum^T_{i=1}w_i \int E(h_i|\boldsymbol{x})p(\boldsymbol{x})d\boldsymbol{x} - \int E(H|\boldsymbol{x})p(\boldsymbol{x})d\boldsymbol{x}
+$$
+
+类似的，个体学习器$h_i$在全样本上的泛化误差和分歧项分别为
+
+$$
+E_i = \int E(h_i|\boldsymbol{x})p(\boldsymbol{x})d\boldsymbol{x}
+\\
+A_i = \int A(h_i|\boldsymbol{x})p(\boldsymbol{x})d\boldsymbol{x}
+$$
+
+集成的泛化误差为
+
+$$
+E = \int E(H|\boldsymbol{x})p(\boldsymbol{x})d\boldsymbol{x}
+$$
+
+将上式代入，再令$\bar{E} = \sum^T_{i=1}w_iE_i$表示个体学习器泛化误差的加权值，$\bar{A} = \sum^T_{i=1}w_iA_i$表示个体学习器的加权分歧值，有
+
+$$
+E = \bar{E} - \bar{A}
+$$
+
+这个式子表明：个体学习器准确性越高、多样性越大，则集成越好。
+
+现实任务中很难将$\bar{E} - \bar{A}$作为优化目标求解，而且上式推导只适用于回归学习，难以推广到分类学习任务上去。
+
+### 5.2 多样性度量
+
+个体学习器之间的多样性的度量方式，典型做法是考虑个体学习器的两两相似/不相似性。
+
+给定数据集$D = \{ (\boldsymbol{x}_1, y_1),(\boldsymbol{x}_2, y_2),...,(\boldsymbol{x}_m, y_m) \}$，对二分类任务，$y_i \in \{-1, +1\}$，分类器$h_i$与$h_j$的预测结果列联表为
+
+|        | $h_i=+1$ | $h_i=-1$ |
+|--------|--------|--------|
+| $h_j=+1$ | $a$      | $c$      |
+| $h_j=-1$ | $b$     | $d$      |
+
+其中$a$表示$h_i$与$h_j$均预测为正类的样本数目；同理对$b, c, d$；$a+b+c+d=m$，基于此列联表，产生了各种多样性度量
+
+* 不合度量
+
+$$
+dis_{ij} = \frac{b+c}{m}
+$$
+
+&emsp;值域$[0, 1]$，值越大多样性越大
+
+* 相关系数
+
+$$
+\rho_{ij} = \frac{ad-bc}{\sqrt{(a+b)(a+c)(c+d)(b+d)}}
+$$
+
+&emsp;值域$[-1,1]$，若$h_i$与$h_j$无关，则值为0；若正相关为正数，否则为负数。
+
+* $Q$-统计量
+
+$$
+Q_{ij} = \frac{ad-bc}{ad+bc}
+$$
+
+&emsp;与$\rho_{ij}$符号相同，且$|Q_{ij}| \geqslant |\rho_{ij}|$
+
+* $\kappa$-统计量
+
+$$
+\kappa = \frac{p_1 - p_2}{1-p_2}
+\\
+p_1 = \frac{a+d}{m}
+\\
+p_2 = \frac{(a+b)(a+c) + (c+d)(b+d)}{m^2}
+$$
+
+&emsp;$p_1$是两个分类器取得一致的概率；$p_2$是两个分类器偶然达成一致的概率，可由数据集$D$估算；若分类器$h_i$与$h_j$在$D$上完全一致，则$\kappa = 1$；若仅是偶然达成一致，则$\kappa = 0$，通常为非负值，仅在$h_i$与$h_j$达成一致的概率甚至低于偶然性的情况下取负值。
+
+### 5.3 多样性增强
+
+为了增强个体学习器的多样性，一般在数据样本、输入属性、输出表示、算法参数等方面加入随机性。
+
+* 数据样本扰动
+
+&emsp;Bagging的自助采样法，AdaBoost中使用序列采样，适用于决策树、神经网络等不稳定基学习器。
+
+* 输入属性扰动
+
+&emsp;随机森林中使用随机属性子集（随机子空间算法），适用于包含大量冗余属性的数据。
+
+![7](7.png)
+
+* 输出表示扰动
+
+&emsp;对输出表示进行操纵以增强多样性。比如对训练样本的类别标记稍作变动，如"翻转法"随机改变一些训练样本的标记；也可以对输出表示进行转化，如"输出调制法"将分类输出转化为回归输出后构建个体学习器；还可以将原任务拆分为多个可同时求解的子任务，如ECOC法。
+
+* 算法参数扰动
+
+&emsp;如神经网络的隐层神经元数、初始连接权值等差异会产生不同的神经网络。

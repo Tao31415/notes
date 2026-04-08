@@ -22,6 +22,7 @@ hugo new content/<section>/<name>.md  # Create new post (e.g., hugo new content/
 - **Theme**: Hugo-PaperMod loaded via `go.mod` module import, not in themes/ directory
 - **Output**: `public/` directory (gitignored) - generated static site
 - **Archetypes**: `archetypes/default.md` defines the frontmatter template for new posts (title from filename, draft: true)
+- **Frontmatter**: Posts should include `tags` and `description` fields alongside the standard `date`, `draft`, `title`
 
 ## Key Config Notes
 

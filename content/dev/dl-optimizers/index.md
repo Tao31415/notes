@@ -1,8 +1,16 @@
 ---
-title: "深度学习-优化器"
-date: 2018-11-26T22:18:54+08:00
-categories: ["Deep Learning"]
+title: 深度学习-优化器
+date: '2018-11-26'
+categories:
+- Deep Learning
 draft: false
+tags:
+- 优化器
+- 工具
+- 机器学习
+- 模型
+- 深度学习
+description: '> > > > > > > Optimizer在Tensorflow框架中有两处： 1. 2. 前一个基本用在`Estimator`或者自定义模型中，后一个是`Keras`框架自带的优化器，两者几乎没有区别，在`Keras`中也可以使用`tf.train`下的优化器'
 ---
 
 参考：

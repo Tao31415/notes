@@ -1,8 +1,15 @@
 ---
-title: "语音识别-MFCC"
-date: 2018-11-14T09:13:33+08:00
-categories: ["Speech Recognition"]
+title: 语音识别-MFCC
+date: '2018-11-14'
+categories:
+- Speech Recognition
 draft: false
+tags:
+- MFCC
+- 深度学习
+- 语音识别
+description: '> > 《解析深度学习-语音识别实践》第1章 简介 语音识别过程：切除首尾端静音---声音划分为帧---对每一帧提取MFCC特征---若干帧对应一个状态---三个状态组成一个音素---若干音素组成单词
+  语音识别系统主要由4个部分组成：信号处理和特征提取、声学模型（AM）、语言模型（LM）和解码搜索部分'
 ---
 
 参考：

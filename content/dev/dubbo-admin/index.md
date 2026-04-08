@@ -1,8 +1,17 @@
 ---
-title: "SpringBoot-DubboAdmin2.7安装与配置"
-date: 2020-02-15T15:44:16+08:00
-categories: ["Tips"]
+title: SpringBoot-DubboAdmin2.7安装与配置
+date: '2020-02-15'
+categories:
+- Tips
 draft: false
+tags:
+- Android
+- Dubbo
+- 工具
+- 教程
+- 机器学习
+- 源码分析
+description: '> > Dubbo，阿里旗下非常优秀开源RPC框架，现由Apache接管，RPC框架由生产者提供服务，消费者使用服务，中间由服务注册中心管理，一般较为常见的开源服务注册中心为ZooKeeper，ZooKeeper中注册的服务没有可视化界面查看，需要通过命令行查看，而对于基于Dubbo的服务，可以使用dubbo-admin通过可视化界面进行控制'
 ---
 
 参考：

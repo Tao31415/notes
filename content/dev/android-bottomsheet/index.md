@@ -1,8 +1,19 @@
 ---
-title: "BottomSheetDialog 使用详解"
+title: BottomSheetDialog 使用详解
 date: '2020-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- Android
+- BottomSheet
+- 工具
+- 教程
+- 机器学习
+- 深度学习
+- 源码分析
+description: BottomSheetDialog，顾名思义就是从界面底部往上出现的Dialog，它是Material Design的控件之一，目前在库中。
+  Google推出的库包括了很多常用的控件，我们只需要直接用这些控件就可以实现很多复杂的功能或界面，但是在使用之前还需要一些准备工作，大致在也给出了，我这里简要描述一下：
 ---
 
 参考：

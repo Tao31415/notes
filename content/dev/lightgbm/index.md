@@ -1,8 +1,16 @@
 ---
-title: "LightGBM"
-date: 2019-01-13T21:39:40+08:00
-categories: ["Machine Learning"]
+title: LightGBM
+date: '2019-01-13'
+categories:
+- Machine Learning
 draft: false
+tags:
+- LightGBM
+- 工具
+- 机器学习
+- 模型
+description: '> > > > > > LightGBM属于Boosting一族，由微软开源，被评价为"速度惊人"，"非常有启发"，"支持分布式"，"内存占用小"等。
+  传统决策树算法采用的就是Level-wise算法，每次划分（连续值）都在减少当前结点的损失，在不考虑预剪枝的情况下，这种做法缺点是贪心，优点是可以利用多线程'
 ---
 
 参考：

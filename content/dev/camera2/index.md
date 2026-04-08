@@ -1,8 +1,15 @@
 ---
-title: "Camera2"
+title: Camera2
 date: '2020-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- Android
+- Camera2
+- 工具
+- 源码分析
+description: '> > > > Camera2适用于替代Camera API而设计的，目前Camera API已被弃用，而CameraX API还在开发中，因此需要使用Camera2过渡，用于实现对手机相机的细节操控，包括但不限于拍摄预览、闪光灯控制、相机特性获取'
 ---
 
 参考：

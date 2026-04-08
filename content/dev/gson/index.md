@@ -1,8 +1,17 @@
 ---
-title: "Android框架-Gson"
-date: 2019-07-20T23:09:12+08:00
-categories: ["Android"]
+title: Android框架-Gson
+date: '2019-07-20'
+categories:
+- Android
 draft: false
+tags:
+- Android
+- Gson
+- 工具
+- 教程
+- 机器学习
+- 源码分析
+description: json是一种数据格式，类似与键值对的形式，常用于服务器与客户端之间数据传输，以键值对形式传输的数据在客户端进行解析时必然需要对不同的key寻找其对应的value，通常来说这种解析数据的过程非常繁琐，但是没有难度，所以Google推出了Gson这个工具，用于解析json数据并直接将其实例化
 ---
 
 json是一种数据格式，类似与键值对的形式，常用于服务器与客户端之间数据传输，以键值对形式传输的数据在客户端进行解析时必然需要对不同的key寻找其对应的value，通常来说这种解析数据的过程非常繁琐，但是没有难度，所以Google推出了Gson这个工具，用于解析json数据并直接将其实例化。

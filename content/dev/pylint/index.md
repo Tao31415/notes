@@ -1,8 +1,14 @@
 ---
-title: "Python风格规范"
+title: Python风格规范
 date: '2019-06-14'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- Pylint
+- 工具
+description: 'pylint: disable=redefined-builtin pylint: disable=invalid-name 模块级常量.
+  例如:　PI = 3.14159. 常量应该全大写, 用下划线连接'
 ---
 
 pylint: disable=redefined-builtin

@@ -1,8 +1,17 @@
 ---
-title: "语音识别-RBM和DBN"
-date: 2018-11-29T09:20:44+08:00
-categories: ["Speech Recognition"]
+title: 语音识别-RBM和DBN
+date: '2018-11-29'
+categories:
+- Speech Recognition
 draft: false
+tags:
+- DBN
+- RBM
+- 工具
+- 机器学习
+- 模型
+- 深度学习
+description: '> 《解析深度学习-语音识别实践》第5章 高级模型初始化技术 > 语音识别过程：切除首尾端静音->声音划分为帧->对每一帧提取MFCC特征->若干帧对应一个状态->三个状态组成一个音素->若干音素组成单词'
 ---
 
 参考：

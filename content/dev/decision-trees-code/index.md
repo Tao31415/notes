@@ -1,8 +1,19 @@
 ---
-title: "决策树-coding"
-date: 2018-12-13T16:18:27+08:00
-categories: ["Coding"]
+title: 决策树-coding
+date: '2018-12-13'
+categories:
+- Coding
 draft: false
+tags:
+- 代码
+- 决策树
+- 工具
+- 机器学习
+- 模型
+- 深度学习
+- 源码分析
+description: 数据来源：`sklearn.datasets.load_wine`； 数据集形状：总计178个样本，每个样本由13个属性表示，以及target表示酒类型0-2，三种类别不是均等的，class_0
+  (59), class_1 (71), class_2 (48)，所有属性值均为number，详情可调用`load_wine()['DESCR']`了解每个属性的具体含义；
 ---
 
 ## 1. 数据集说明

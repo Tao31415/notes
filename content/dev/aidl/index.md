@@ -1,8 +1,15 @@
 ---
-title: "Android IPC-AIDL、Messenger和Socket"
-date: 2019-07-25T21:41:57+08:00
-categories: ["Android"]
+title: Android IPC-AIDL、Messenger和Socket
+date: '2019-07-25'
+categories:
+- Android
 draft: false
+tags:
+- AIDL
+- Android
+- 机器学习
+- 框架
+description: Android系统中的每一个应用都运行在一个各自的进程中，那么不同的应用是如何进行数据交互的呢，大致分为两类，第一类我称之为伪进程间通信，其特征是不同进程都对同一个文件进行操作，数据交互通过此文件，比如两个进程共同读写同一个数据库；第二类我称之为真进程间通信，特征是基于系统级别的Binder进行服务调用从而实现的进程间通信或者Socket，具体细节后面再说
 ---
 
 Android系统中的每一个应用都运行在一个各自的进程中，那么不同的应用是如何进行数据交互的呢，大致分为两类，第一类我称之为伪进程间通信，其特征是不同进程都对同一个文件进行操作，数据交互通过此文件，比如两个进程共同读写同一个数据库；第二类我称之为真进程间通信，特征是基于系统级别的Binder进行服务调用从而实现的进程间通信或者Socket，具体细节后面再说。

@@ -1,8 +1,16 @@
 ---
-title: "线性模型"
-date: 2018-11-07T15:00:56+08:00
-categories: ["Machine Learning"]
+title: 线性模型
+date: '2018-11-07'
+categories:
+- Machine Learning
 draft: false
+tags:
+- 机器学习
+- 模型
+- 线性模型
+description: 万物皆可线性 > 西瓜书第3章 线性模型 feature/data：样本的属性，训练参数 label/target：样本的标签，训练结果
+  给定由d个属性描述的示例$\boldsymbol{x} = (x_1; x_2;...; x_d)$（通常情况下在数据集中，一个样本的表示形式为$\boldsymbol{x}
+  = (x_1, x_2,...,x_d)$，区别在于数组的方向），其中$x_i$是$\
 ---
 
 **万物皆可线性**

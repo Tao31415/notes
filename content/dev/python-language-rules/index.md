@@ -1,8 +1,15 @@
 ---
-title: "Python语言规范"
-date: 2019-06-14T20:26:46+08:00
-categories: [""]
+title: Python语言规范
+date: '2019-06-14'
+categories:
+- ''
 draft: false
+tags:
+- Python
+- 工具
+- 源码分析
+description: 'pylint是一个可以查找py文件中部分错误以及不规范的语法，虽然pylint还不够完美但是我们可以借助它修正不规范的地方。 pylint
+  xxx.py Module wine wine.py:20:0: C0304: Final newline missing (missing-final-newline)'
 ---
 
 ## 1. Pylint

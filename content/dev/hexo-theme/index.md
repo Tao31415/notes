@@ -1,8 +1,14 @@
 ---
-title: "Hexo主题配置"
+title: Hexo主题配置
 date: '2019-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- Hexo
+- 框架
+description: 为了解决 Google Fonts API 不稳定的问题，NexT 在 5.0.1 中引入此特性。 通过此特性，你可以指定所使用的字体库外链地址；与此同时，NexT
+  开放了 5 个特定范围的字体设定，他们是：
 ---
 
 RSS订阅

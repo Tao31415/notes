@@ -1,8 +1,17 @@
 ---
-title: "Java/Android面试题"
+title: Java/Android面试题
 date: '2019-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- Android
+- 机器学习
+- 源码分析
+- 面试
+- 面试题
+description: 1. 下面这段程序的输出结果是 public class Main { public static void main(String[]
+  args) { split(12); public static int split(int number) {
 ---
 
 ## 1. 单选题

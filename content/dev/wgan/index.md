@@ -1,8 +1,15 @@
 ---
-title: "WGAN"
-date: 2019-02-19T20:29:07+08:00
-categories: ["Deep Learning"]
+title: WGAN
+date: '2019-02-19'
+categories:
+- Deep Learning
 draft: false
+tags:
+- GAN
+- WGAN
+- 工具
+- 深度学习
+description: '> > > > >'
 ---
 
 参考：

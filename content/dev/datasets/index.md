@@ -1,8 +1,19 @@
 ---
-title: "数据集"
-date: 2018-11-01T23:19:22+08:00
-categories: ["Machine Learning"]
+title: 数据集
+date: '2018-11-01'
+categories:
+- Machine Learning
 draft: false
+tags:
+- Android
+- 工具
+- 数据集
+- 机器学习
+- 模型
+- 深度学习
+- 源码分析
+description: 没有数据集，机器学个锤子~~~ > tensorflow.keras.datasets.boston_housing 房价数据，用于回归
+  > tensorflow.keras.datasets.cifar10 10物体分类图片数据，用于分类
 ---
 
 **没有数据集，机器学个锤子~~~**

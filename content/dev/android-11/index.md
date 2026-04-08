@@ -1,8 +1,17 @@
 ---
-title: "Android 11更新"
+title: Android 11更新
 date: '2020-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- Android
+- 工具
+- 教程
+- 机器学习
+- 源码分析
+description: 前4个属于较大改动，需要考虑代码更改，第5个属于新增功能，不确定之前是否采用，所以先列出来以便后续更新。 参考 在Android10中已经适配了分区存储并使用MediaStore
+  API操作媒体文件，使用SAF框架操作其他文件，Android11无法再使用  和  intent 操作访问某些目录
 ---
 
 前4个属于较大改动，需要考虑代码更改，第5个属于新增功能，不确定之前是否采用，所以先列出来以便后续更新。

@@ -1,8 +1,18 @@
 ---
-title: "HashMap 源码分析"
+title: HashMap 源码分析
 date: '2020-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- HashMap
+- Java
+- 工具
+- 机器学习
+- 源码分析
+description: '> 感谢  对本文的改进做出的贡献！ HashMap 主要用来存放键值对，它基于哈希表的Map接口实现，是常用的Java集合之一。 JDK1.8
+  之前 HashMap 由 数组+链表 组成的，数组是 HashMap 的主体，链表则是主要为了解决哈希冲突而存在的（“拉链法”解决冲突）.JDK1.8 以后在解决哈希冲突时有了较大的变化，当链表长度大于阈值（默认为
+  8）时，将链表转化为红黑树，以减少搜索'
 ---
 
 

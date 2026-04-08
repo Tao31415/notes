@@ -1,8 +1,21 @@
 ---
-title: "Hugo On Mac"
+title: Hugo On Mac
 date: '2020-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- Android
+- Hugo
+- macOS
+- 工具
+- 教程
+- 机器学习
+- 框架
+- 深度学习
+- 源码分析
+description: 'Hugo + Github Pages + Typora搭建Markdown博客，**hugo version: v0.90.1**，截至2021-12-10。
+  首先需要创建一个名称为`{OwnerName}.github.io`的Public仓库，如果仓库名称为其他，那么最终你的Github Pages的域名就不是`https://{OwnerName}.github.io`了，而是`https'
 ---
 
 Hugo + Github Pages + Typora搭建Markdown博客，**hugo version: v0.90.1**，截至2021-12-10。

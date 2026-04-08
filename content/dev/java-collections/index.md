@@ -1,8 +1,16 @@
 ---
-title: "Java 集合框架面试题总结"
+title: Java 集合框架面试题总结
 date: '2020-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- Collections
+- Java
+- 机器学习
+- 源码分析
+description: '- **List：对付顺序的好帮手 List接口存储一组不唯一（可以有多个元素引用相同的对象），有序的对象 - **Set:注重独一无二的性质
+  不允许重复的集合。不会有多个元素引用相同的对象。 - **Map:用Key来搜索的专家'
 ---
 
 

@@ -1,8 +1,16 @@
 ---
-title: "卷积神经网络"
-date: 2018-11-29T09:14:00+08:00
-categories: ["Deep Learning"]
+title: 卷积神经网络
+date: '2018-11-29'
+categories:
+- Deep Learning
 draft: false
+tags:
+- CNN
+- 工具
+- 机器学习
+- 深度学习
+description: '> s(t) = \int x(a)w(t-a)da 其中$t$是时间，$x(t)$是原始输入，$w(a)$是加权函数，$a$表示测量结果距当前时刻$t$的时间间隔。连起来就是，根据加权函数$w$，我们对原始输入$x$进行加权积分以求得一个更加平滑的输出$s$，积分区间一般为$[t-a,
+  t]$，一般对时间来说，不会取$t$之后的区间，因为无法预测未来'
 ---
 
 参考：

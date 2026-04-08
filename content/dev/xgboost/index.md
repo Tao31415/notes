@@ -1,8 +1,14 @@
 ---
-title: "XGBoost"
-date: 2019-01-03T21:32:09+08:00
-categories: ["Machine Learning"]
+title: XGBoost
+date: '2019-01-03'
+categories:
+- Machine Learning
 draft: false
+tags:
+- XGBoost
+- 机器学习
+description: '> > 假定数据集有$n$个样本，每个样本有$m$个特征，$\mathcal{D} = \{ (\boldsymbol{x}_i, y_i)
+  \} (|\mathcal{D}| = n, \boldsymbol{x}_i \in \mathbb{R}^m, y_i \in \mathbb{R})$，并且该数据集属于回归任务，特征值和预测目标都是任意常数。假定用$K$个树构建模型，并且预测结果为所有'
 ---
 
 参考：

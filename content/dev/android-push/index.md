@@ -1,8 +1,16 @@
 ---
-title: "华为、小米、OPPO、vivo、魅族推送服务与账号注册"
+title: 华为、小米、OPPO、vivo、魅族推送服务与账号注册
 date: '2020-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- Android
+- 教程
+- 机器学习
+- 消息推送
+- 源码分析
+description: '> > > > > > > > > > > > > > > > > > > > > > 通知栏消息 （五个推送服务都支持） 比如我们的IM消息通知，一般会显示在通知栏中，点击通知栏消息触发相应的动作，比如打开session、打开指定应用等等'
 ---
 
 # 华为、小米、OPPO、vivo、魅族推送服务

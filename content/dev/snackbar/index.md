@@ -1,8 +1,16 @@
 ---
-title: "Material组件-Snackbar"
-date: 2019-07-23T21:46:04+08:00
-categories: ["Android"]
+title: Material组件-Snackbar
+date: '2019-07-23'
+categories:
+- Android
 draft: false
+tags:
+- Android
+- Snackbar
+- 机器学习
+- 框架
+- 源码分析
+description: Snackbar是类似与Toast的一种信息提示控件，但是与Toast不同的是Snackbar是从界面底部弹出的且支持一个点击事件，默认情况下Snackbar内部有两个子控件分别是TextView和Button，两者水平排列，TextView用于显示信息，Button用于实现点击事件
 ---
 
 Snackbar是类似与Toast的一种信息提示控件，但是与Toast不同的是Snackbar是从界面底部弹出的且支持一个点击事件，默认情况下Snackbar内部有两个子控件分别是TextView和Button，两者水平排列，TextView用于显示信息，Button用于实现点击事件。

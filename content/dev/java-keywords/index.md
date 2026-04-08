@@ -1,8 +1,14 @@
 ---
-title: "Java 关键字总结"
+title: Java 关键字总结
 date: '2020-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- Java
+- 机器学习
+- 源码分析
+description: final关键字主要用在三个地方：变量、方法、类。 1. **对于一个final变量，如果是基本数据类型的变量，则其数值一旦在初始化之后便不能更改；如果是引用类型的变量，则在对其初始化之后便不能再让其指向另一个对象
 ---
 
 

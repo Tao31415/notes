@@ -1,8 +1,19 @@
 ---
-title: "共享元素动画效果"
+title: 共享元素动画效果
 date: '2020-01-02'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- Android
+- 工具
+- 教程
+- 机器学习
+- 模型
+- 深度学习
+- 源码分析
+description: '> > > > > > > 共享元素可以在Activity之间或者Fragment之间实现非常舒适的动画效果，如下图所示，特别是在跳转的界面之间拥有相同的界面元素，比如同一张图片但是大小不同，同一个View但是位置不同。需要注意的是最低api需要为21，即Android
+  LOLLIPOP'
 ---
 
 # 共享元素动画效果

@@ -1,8 +1,16 @@
 ---
-title: "Google Play Bundles 使用流程"
+title: Google Play Bundles 使用流程
 date: '2020-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- Android
+- Bundles
+- 机器学习
+- 源码分析
+description: 是一种基于Google Play的apk分发机制，它的主要作用是通过Google Play识别用户手机的各种参数例如屏幕分辨率、核心架构等等来加载相应的资源文件从而减少应用下载的大小，本质上我们并不需要对代码结构进行非常大的调整，最终我们编译得到是一个`.aab`文件而不是`.apk`，通过将`.aab`文件上传至Google
+  Play，Google Play会自动完成分发工作
 ---
 
 # Google Play Bundles 使用流程

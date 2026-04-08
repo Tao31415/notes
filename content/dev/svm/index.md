@@ -1,8 +1,14 @@
 ---
-title: "支持向量机"
-date: 2018-11-07T17:39:31+08:00
-categories: ["Machine Learning"]
+title: 支持向量机
+date: '2018-11-07'
+categories:
+- Machine Learning
 draft: false
+tags:
+- SVM
+- 机器学习
+description: Super!!!! > 西瓜书第6章 支持向量机 给定训练样本集$D = \{ (\boldsymbol{x}_1, y_1), (\boldsymbol{x}_2,
+  y_2),...,(\boldsymbol{x}_m, y_m) \}, y_i \in \{ -1, +1 \}$，显然这是一个二分类问题，支持向量机的设想是在训练集$D$的样本空间中找到一个划分超平面，将不同类别的样本分开。显然
 ---
 
 **Super!!!!**

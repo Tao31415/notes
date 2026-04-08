@@ -1,8 +1,18 @@
 ---
-title: "K8s with Mac"
-date: 2022-01-02T14:10:19+08:00
-categories: ["devops"]
+title: K8s with Mac
+date: '2022-01-02'
+categories:
+- devops
 draft: false
+tags:
+- K8s
+- macOS
+- 工具
+- 教程
+- 机器学习
+- 框架
+description: Multipass是一个轻量级的可以用于开启Ubuntu虚拟机的命令行工具，你可以把它当做一个无图形界面的`Virtual Box`或者`Parallels
+  Desktop`。在mac上可以通过brew安装，命令为
 ---
 
 ## 1. Multipass && K3s && k9s

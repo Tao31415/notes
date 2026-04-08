@@ -1,8 +1,16 @@
 ---
-title: "Ubuntu+linuxbrew+zsh+oh-my-zsh"
-date: 2020-01-11T20:52:42+08:00
-categories: ["Tips"]
+title: Ubuntu+linuxbrew+zsh+oh-my-zsh
+date: '2020-01-11'
+categories:
+- Tips
 draft: false
+tags:
+- Ubuntu
+- 工具
+- 教程
+- 源码分析
+- 环境配置
+description: '> > > 租一个服务器能干什么，我想大致分为两个方面：使用和学习。可以将云盘部署到服务器上，那么你就拥有了一个私有云盘，也可以将WordPress部署到服务器上，那么你就拥有了一个可以写博客的个人网站；学习JavaWeb，需要了解Tomcat、MySQL、Nginx、Redis等等，你可以在服务器上运行这些程序而不必使用宝贵的本地资源。为了后续的使用以及学习，首先需要优化一下我们的服务器配置，因'
 ---
 
 参考：

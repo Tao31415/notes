@@ -1,8 +1,20 @@
 ---
-title: "TensorFlow-CIFAR10"
-date: 2018-12-13T17:54:58+08:00
-categories: ["Coding"]
+title: TensorFlow-CIFAR10
+date: '2018-12-13'
+categories:
+- Coding
 draft: false
+tags:
+- Android
+- TensorFlow
+- 工具
+- 教程
+- 机器学习
+- 模型
+- 深度学习
+- 源码分析
+description: '> > 源代码的参数完全按照论文描述指定。 CIFAR10项目下有6个py文件：`cifar10.py, cifar10_main.py,
+  cifar10_model.py, cifar10_utils.py, generate_cifar10_tfrecords.py, model_base.py'
 ---
 
 参考：

@@ -1,8 +1,15 @@
 ---
-title: "Build Android App with Commandline"
-date: 2021-12-20T21:32:24+08:00
-categories: ["tools"]
+title: Build Android App with Commandline
+date: '2021-12-20'
+categories:
+- tools
 draft: false
+tags:
+- Android
+- 工具
+- 教程
+- 源码分析
+description: 以Ubuntu20.04为例，使用/项目进行测试 首先需要配置Java环境，如果是使用docker可以选一个自带java环境的docker镜像就行，java版本一般选java8。如果使用最新的java17，后面编译会不通过
 ---
 
 以Ubuntu20.04为例，使用[android](https://github.com/android)/[ndk-samples](https://github.com/android/ndk-samples)项目进行测试

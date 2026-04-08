@@ -1,8 +1,18 @@
 ---
-title: "SpringCloud-Zipkin配置"
-date: 2020-02-21T14:19:02+08:00
-categories: ["Tips"]
+title: SpringCloud-Zipkin配置
+date: '2020-02-21'
+categories:
+- Tips
 draft: false
+tags:
+- Zipkin
+- 工具
+- 教程
+- 机器学习
+- 源码分析
+description: '> Zipkin is a distributed tracing system. It helps gather timing data
+  needed to troubleshoot latency problems in service architectures. Features include
+  both the collection and lookup of this data'
 ---
 
 参考：

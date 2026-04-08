@@ -1,8 +1,17 @@
 ---
-title: "使用Docker方式安装Seafile私人网盘"
+title: 使用Docker方式安装Seafile私人网盘
 date: '2020-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- Android
+- Seafile
+- 工具
+- 教程
+- 机器学习
+description: '> Seafile 是一款开源的企业云盘，注重可靠性和性能。支持 Windows, Mac, Linux, iOS, Android 平台。支持文件同步或者直接挂载到本地访问。
+  参考 首先在根目录下创建一个隐藏文件夹`.seafile`存放我们的配置文件以及挂载的数据卷，进入`.seafile`目录，并新建一个`docker-compose.yml`文件，`docker-compose.yml`内'
 ---
 
 # 使用Docker方式安装Seafile私人网盘

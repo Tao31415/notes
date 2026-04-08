@@ -1,8 +1,14 @@
 ---
-title: "LinkedList 源码分析"
+title: LinkedList 源码分析
 date: '2020-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- Java
+- LinkedList
+- 源码分析
+description: LinkedList是一个实现了List接口和Deque接口的双端链表。 LinkedList底层的链表结构使它支持高效的插入和删除操作，另外它实现了Deque接口，使得LinkedList类也具有队列的特性;
 ---
 
 

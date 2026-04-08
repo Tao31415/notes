@@ -1,19 +1,17 @@
 ---
-title: "Material组件-Menu"
+title: Material组件-Menu
 date: '2019-06-24'
 draft: false
-categories: ["dev"]
+categories:
+- dev
 tags:
 - Android
-- Material
-- ToolBar
-- ContextMenu
-- PopupMenu
-- RecyclerView
-- onClick
-- onLongClick
-- onTouchEvent
-- Android事件分发机制
+- Android Menu
+- 教程
+- 机器学习
+- 源码分析
+description: '> > > > > Menu，不同于Button、TextView之类的控件，它不需要在布局文件中指定位置，它是用于提供给用户额外的操作选择，因此不必局限于某一个固定位置，它可以搭配任何控件。
+  常见的Menu可以分为三种：'
 ---
 
 参考：

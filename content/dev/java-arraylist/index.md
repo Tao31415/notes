@@ -1,8 +1,16 @@
 ---
-title: "ArrayList 源码分析"
+title: ArrayList 源码分析
 date: '2020-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- ArrayList
+- Java
+- 教程
+- 源码分析
+description: ArrayList 的底层是数组队列，相当于动态数组。与 Java 中的数组相比，它的容量能动态增长。在添加大量元素前，应用程序可以使用`ensureCapacity`操作来增加
+  ArrayList 实例的容量。这可以减少递增式再分配的数量
 ---
 
 

@@ -1,8 +1,20 @@
 ---
-title: "Hugo PaperMod"
-date: 2021-12-12T20:55:38+08:00
-categories: ["tools"]
+title: Hugo PaperMod
+date: '2021-12-12'
+categories:
+- tools
 draft: false
+tags:
+- Android
+- Hugo
+- 工具
+- 教程
+- 机器学习
+- 框架
+- 深度学习
+- 源码分析
+description: 首先为网站添加一个Icon，这里直接使用这个网站，上传任意一张喜欢的图片即可生成各种平台需要的favicon。点击下载，将所有图片资源保存在`static`目录下
+  在上一步保存了整个网站的Icon资源，接下来可以在`config.yaml`文件中配置favicon
 ---
 
 ## 1. Favicon Generator

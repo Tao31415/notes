@@ -1,8 +1,19 @@
 ---
-title: "Glide定制ModelLoader与ResourceDecoder"
+title: Glide定制ModelLoader与ResourceDecoder
 date: '2020-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- Android
+- Glide
+- 工具
+- 教程
+- 机器学习
+- 模型
+- 源码分析
+description: 参考： 通常使用Glide时的方式为： Glide.with(context) .load(myUrl) .into(imageView);
+  load`方法中能够接受的参数为String类型的图片地址或者Uri类型的路径，但是针对不同的应用场景需要使用其他格式的图片数据，那么图片可能来自于一串Base64编码后的字符串，或者其他形式的数据，因此Glide提供了定制ModelLoader的方式用于自
 ---
 
 参考：[编写定制的 ModelLoader](https://muyangmin.github.io/glide-docs-cn/tut/custom-modelloader.html)

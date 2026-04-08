@@ -1,8 +1,18 @@
 ---
-title: "DCGAN"
-date: 2019-02-19T20:28:50+08:00
-categories: ["Deep Learning"]
+title: DCGAN
+date: '2019-02-19'
+categories:
+- Deep Learning
 draft: false
+tags:
+- DCGAN
+- GAN
+- 工具
+- 机器学习
+- 模型
+- 深度学习
+description: '> > > DCGAN，全称 Deep Convolutional Generative Adversarial Networks，深层卷积生成式对抗网路，顾名思义，
+  它是一个GAN模型的同时必定使用了卷积神经网络的结构，最初的GAN是非监督学习的模型，但是CNN通常用于监督学习，这'
 ---
 
 参考：

@@ -1,8 +1,16 @@
 ---
-title: "深度学习模型-KerasApplications"
-date: 2018-12-14T17:08:12+08:00
-categories: ["Deep Learning"]
+title: 深度学习模型-KerasApplications
+date: '2018-12-14'
+categories:
+- Deep Learning
 draft: false
+tags:
+- Keras
+- 工具
+- 机器学习
+- 模型
+- 深度学习
+description: '> > > > > > > > > > > ImageNet项目是一个用于视觉对象识别软件研究的大型可视化数据库。超过1400万的图像URL被ImageNet手动注释，以指示图片中的对象；在至少一百万个图像中，还提供了边界框。ImageNet包含2万多个类别；一个典型的类别，如"气球"或"草莓"，包含数百个图像。第三方图像URL的注释数据库可以直接从ImageNet免费获得；但是，实际的图像不属于'
 ---
 
 参考：

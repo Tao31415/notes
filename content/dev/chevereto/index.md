@@ -1,8 +1,15 @@
 ---
-title: "使用Docker方式安装chevereto图床"
+title: 使用Docker方式安装chevereto图床
 date: '2020-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- 图床
+- 工具
+- 教程
+- 机器学习
+description: '> > 强烈建议在ubuntu上使用apt安装docker，brew安装docker会出现很多问题 需要安装两个关键包`docker`和`docker-compose`，前者是docker容器，后者是一个可以根据`docker-compose.yml`配置文件快速部署docker应用的软件，后续会使用到'
 ---
 
 # 使用Docker方式安装chevereto图床

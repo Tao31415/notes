@@ -1,8 +1,18 @@
 ---
-title: "Mac+Anaconda+PyCharm/VSCode环境搭建"
-date: 2018-10-13T10:44:00+08:00
-categories: ["Tips"]
+title: Mac+Anaconda+PyCharm/VSCode环境搭建
+date: '2018-10-13'
+categories:
+- Tips
 draft: false
+tags:
+- Python
+- macOS
+- 工具
+- 教程
+- 源码分析
+- 环境配置
+description: 写代码我选macOS，黑苹果或者apple都可以。区别： 黑苹果性能可控，配置自定义，可以比apple官网上强不少而且便宜，缺点是驱动配置很扎心，系统更新很难受，适合搞机党。
+  apple官方产品造型好，系统环境稳定，接近linux的开发环境，缺点是配置固定，GPU辣鸡，贵死
 ---
 
 # 令人愉悦的Python开发环境搭建

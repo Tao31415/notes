@@ -1,8 +1,16 @@
 ---
-title: "brew+MySQL+DataGrip"
-date: 2020-01-11T21:31:50+08:00
-categories: ["Tips"]
+title: brew+MySQL+DataGrip
+date: '2020-01-11'
+categories:
+- Tips
 draft: false
+tags:
+- MySQL
+- 工具
+- 教程
+- 框架
+description: MySQL 是最流行的关系型数据库管理系统。 brew安装软件之前可以先执行`brew search XXX`查看brew仓库是否存在此软件，在安装MySQL之前我们先搜索一下
+  ubuntu@VM-0-9-ubuntu ~ brew search mysql
 ---
 
 MySQL 是最流行的关系型数据库管理系统。

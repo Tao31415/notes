@@ -1,8 +1,14 @@
 ---
-title: "Git命令"
-date: 2018-11-13T17:49:53+08:00
-categories: ["Tips"]
+title: Git命令
+date: '2018-11-13'
+categories:
+- Tips
 draft: false
+tags:
+- Git
+- 工具
+description: 初始化一个Git仓库，使用`git init`命令。 添加文件到Git仓库，分两步： 使用命令`git add `，注意，可反复多次使用，添加多个文件；
+  使用`git add .`，添加当前目录下的所有文件，包括之后创建的新文件；
 ---
 
 初始化一个Git仓库，使用`git init`命令。

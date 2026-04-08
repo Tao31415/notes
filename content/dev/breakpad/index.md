@@ -1,8 +1,18 @@
 ---
-title: "Breakpad"
-date: 2022-01-10T10:21:00+08:00
-categories: ["tools"]
+title: Breakpad
+date: '2022-01-10'
+categories:
+- tools
 draft: false
+tags:
+- Android
+- Breakpad
+- 工具
+- 教程
+- 机器学习
+- 源码分析
+description: 是一套完整的工具集，从crash的捕获到crash的dump，都提供了相对应的工具。 项目中要用到breakpad编译后的两个可执行文件`src/processor/minidump_stackwalk`和`src/tools/linux/dump_syms/dump_syms`，前者其实Android
+  Studio已经提供了Windows版的，在`Android Studio/bin/lldb/
 ---
 
 [Google Breakpad](https://links.jianshu.com/go?to=https%3A%2F%2Fchromium.googlesource.com%2Fbreakpad%2Fbreakpad)是一套完整的工具集，从crash的捕获到crash的dump，都提供了相对应的工具。

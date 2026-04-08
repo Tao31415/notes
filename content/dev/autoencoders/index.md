@@ -1,8 +1,20 @@
 ---
-title: "深度学习-自编码器"
-date: 2019-01-03T21:25:43+08:00
-categories: ["Deep Learning"]
+title: 深度学习-自编码器
+date: '2019-01-03'
+categories:
+- Deep Learning
 draft: false
+tags:
+- AutoEncoder
+- 代码
+- 工具
+- 机器学习
+- 模型
+- 深度学习
+- 源码分析
+description: '> 自编码器autoencoder是神经网络的一种，经过训练后能尝试将输入复制到输出。 自编码器可以看作两个部分：一个由函数$\boldsymbol{h}
+  = f(\boldsymbol{x})$表示的编码器和一个生成重构的解码器$\boldsymbol{r}=g(\boldsymbol{h})$。但是如果一个自编码器只是简单地学会处处设置为$g(f(\boldsymbol{x}))
+  = \bol'
 ---
 
 参考：

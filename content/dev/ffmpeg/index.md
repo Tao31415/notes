@@ -1,8 +1,15 @@
 ---
-title: "PCM"
+title: PCM
 date: '2020-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- FFmpeg
+- 工具
+- 源码分析
+description: '> > PCM(Pulse Code Modulation，脉冲编码调制)音频数据是未经压缩的音频采样数据裸流，它是由模拟信号经过采样、量化、编码转换成的标准数字音频数据。
+  | Name                      | 名称         | Desc                                                         |'
 ---
 
 参考：

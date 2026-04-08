@@ -1,8 +1,18 @@
 ---
-title: "SEGAN代码解读"
+title: SEGAN代码解读
 date: '2019-01-13'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- GAN
+- SEGAN
+- 工具
+- 模型
+- 深度学习
+- 源码分析
+description: ops.py保存一些常用的函数 from __future__ import print_function import tensorflow
+  as tf from tensorflow.contrib.layers import batch_norm, fully_connected, flatten
 ---
 
 [SEGAN-GitHub](https://github.com/santi-pdp/segan)

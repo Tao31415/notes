@@ -1,8 +1,15 @@
 ---
-title: "语音识别-HMM"
-date: 2018-11-16T15:33:47+08:00
-categories: ["Speech Recognition"]
+title: 语音识别-HMM
+date: '2018-11-16'
+categories:
+- Speech Recognition
 draft: false
+tags:
+- HMM
+- 机器学习
+- 深度学习
+- 语音识别
+description: '>《解析深度学习-语音识别实践》第3章 隐马尔可夫模型及其变体 > 西瓜书第7章 贝叶斯分类器 > > 语音识别过程：切除首尾端静音->声音划分为帧->对每一帧提取MFCC特征->若干帧对应一个状态->三个状态组成一个音素->若干音素组成单词'
 ---
 
 参考：

@@ -1,8 +1,17 @@
 ---
-title: "VSCode搭建LaTeX论文写作环境"
-date: 2019-06-12T20:46:05+08:00
-categories: ["Tips"]
+title: VSCode搭建LaTeX论文写作环境
+date: '2019-06-12'
+categories:
+- Tips
 draft: false
+tags:
+- LaTeX
+- VSCode
+- 代码
+- 工具
+- 教程
+- 源码分析
+description: '> > > > > 在Windows下我选择的是MikTeX，Mac下选择的是MacTex，这个LaTeX发行版相当于一个开发工具包，你需要的编译器以及某些资源文件都包含在这个包里面，安装完成后可以通过命令行启用'
 ---
 
 参考：

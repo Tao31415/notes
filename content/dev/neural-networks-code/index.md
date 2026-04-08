@@ -1,8 +1,19 @@
 ---
-title: "神经网络-coding"
-date: 2018-11-18T18:35:34+08:00
-categories: ["Coding"]
+title: 神经网络-coding
+date: '2018-11-18'
+categories:
+- Coding
 draft: false
+tags:
+- Android
+- 代码
+- 工具
+- 教程
+- 机器学习
+- 模型
+- 深度学习
+- 源码分析
+description: 数据来源：`sklearn.datasets.load_breast_cancer`； 数据集形状：总计569个样本，良性357个，恶性212个，每个样本由30个属性表示，target表示肿瘤良性1还是恶性0，所有属性值均为number，详情可调用`load_breast_cancer()['DESCR']`了解每个属性的具体含义；
 ---
 
 ## 1. 数据集说明

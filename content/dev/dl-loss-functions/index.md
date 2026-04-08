@@ -1,8 +1,16 @@
 ---
-title: "深度学习-损失函数"
-date: 2018-12-10T16:31:02+08:00
-categories: ["Deep Learning"]
+title: 深度学习-损失函数
+date: '2018-12-10'
+categories:
+- Deep Learning
 draft: false
+tags:
+- 工具
+- 损失函数
+- 机器学习
+- 模型
+description: '> > > 所有的损失都是reduce_sum处理的，log运算以e为底 tf.losses.absolute_difference(
+  predictions, weights=1.0, scope=None'
 ---
 
 参考：

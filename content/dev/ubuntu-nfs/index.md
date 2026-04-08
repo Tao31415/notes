@@ -1,8 +1,16 @@
 ---
-title: "Ubuntu Nfs"
-date: 2022-01-18T21:42:21+08:00
-categories: [""]
+title: Ubuntu Nfs
+date: '2022-01-18'
+categories:
+- ''
 draft: false
+tags:
+- NFS
+- Ubuntu
+- 工具
+- 教程
+description: sudo apt update sudo apt install nfs-kernel-server sudo apt update sudo
+  apt install nfs-common sudo mkdir /var/nfs/general -p
 ---
 
 

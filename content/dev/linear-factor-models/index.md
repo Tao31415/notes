@@ -1,8 +1,14 @@
 ---
-title: "线性因子模型"
+title: 线性因子模型
 date: '2020-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+description: 相较于线性模型描述输入$\boldsymbol{x}$与输出$\boldsymbol{y}$的关系，线性因子模型考虑的是输入$\boldsymbol{x}$与隐变量$\boldsymbol{h}$的关系，也就是说线性因子模型的目的是发掘出输入变量$\boldsymbol{x}$的统计特征，利用隐变量实现降维或输入优化等目的
+tags:
+- 因子模型
+- 机器学习
+- 模型
 ---
 
 相较于线性模型描述输入$\boldsymbol{x}$与输出$\boldsymbol{y}$的关系，线性因子模型考虑的是输入$\boldsymbol{x}$与隐变量$\boldsymbol{h}$的关系，也就是说线性因子模型的目的是发掘出输入变量$\boldsymbol{x}$的统计特征，利用隐变量实现降维或输入优化等目的。

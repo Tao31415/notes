@@ -1,8 +1,15 @@
 ---
-title: "语音识别-DNN-HMM混合系统"
-date: 2018-12-13T16:20:38+08:00
-categories: ["Speech Recognition"]
+title: 语音识别-DNN-HMM混合系统
+date: '2018-12-13'
+categories:
+- Speech Recognition
 draft: false
+tags:
+- DNN
+- HMM
+- 深度学习
+- 语音识别
+description: '> 《解析深度学习-语音识别实践》第6章 深度神经网络-隐马尔可夫模型混合系统 语音识别过程：切除首尾端静音->声音划分为帧->对每一帧提取MFCC特征->若干帧对应一个状态->三个状态组成一个音素->若干音素组成单词'
 ---
 
 参考：

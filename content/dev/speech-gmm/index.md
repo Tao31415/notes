@@ -1,8 +1,14 @@
 ---
-title: "语音识别-GMM"
-date: 2018-11-13T17:14:49+08:00
-categories: ["Speech Recognition"]
+title: 语音识别-GMM
+date: '2018-11-13'
+categories:
+- Speech Recognition
 draft: false
+description: '> 《解析深度学习-语音识别实践》第2章 混合高斯模型 语音识别过程：切除首尾端静音---声音划分为帧---对每一帧提取MFCC特征---若干帧对应一个状态---三个状态组成一个音素---若干音素组成单词'
+tags:
+- GMM
+- 深度学习
+- 语音识别
 ---
 
 参考：

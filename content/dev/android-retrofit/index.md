@@ -1,15 +1,18 @@
 ---
-title: "Retrofit 使用详解"
+title: Retrofit 使用详解
 date: '2020-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
 tags:
 - Android
-- Http
-- Https
 - Retrofit
-- OkHttp
-- 工厂模式
+- 工具
+- 教程
+- 机器学习
+- 深度学习
+- 源码分析
+description: '> > > > > > > > > Http，超文本传输协议，Https，更加安全的超文本传输协议，目前大量用于客户端与服务端之间的信息交流，属于应用层协议，下面有传输层TCP协议、网络层IP协议以及数据链路层为其提供保障。以登录功能为例，每一次输入账户密码后点击登录按钮就做了一次对服务器的Http请求（POST），我们收到的结果比如账号密码错误或者登录成功等信息就是服务器对Http请求的回复。H'
 ---
 
 参考：

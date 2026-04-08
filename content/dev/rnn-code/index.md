@@ -1,8 +1,17 @@
 ---
-title: "循环神经网络-coding"
-date: 2018-12-13T16:18:59+08:00
-categories: ["Coding"]
+title: 循环神经网络-coding
+date: '2018-12-13'
+categories:
+- Coding
 draft: false
+tags:
+- RNN
+- 代码
+- 工具
+- 深度学习
+- 源码分析
+description: Python：3.6.7 https://www.gushiwen.org/ 将爬取到的古诗词数据进行清洗，包括content注释部分的清除，特殊符号的清除，换行符等清除，
+  最终目标是将content转换为一行的仅包含中文、标点符号的内容
 ---
 
 ```python

@@ -1,8 +1,15 @@
 ---
-title: "Room时间属性支持"
+title: Room时间属性支持
 date: '2019-01-01'
 draft: false
-categories: ["dev"]
+categories:
+- dev
+tags:
+- Android
+- Room
+- 源码分析
+description: '@Entity(tableName = "users") data class User( @PrimaryKey val id: Long?
+  = null, val username: String'
 ---
 
 ```kotlin

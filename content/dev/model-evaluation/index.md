@@ -1,8 +1,14 @@
 ---
-title: "模型评估与选择"
-date: 2018-10-31T21:44:17+08:00
-categories: ["Machine Learning"]
+title: 模型评估与选择
+date: '2018-10-31'
+categories:
+- Machine Learning
 draft: false
+description: 论如何成为一个优秀的瓜农 > 西瓜书第 2 章 模型评估与选择 - 错误率（error rate）：在 m 个样本中有 a 个样本分类错误，即错误率`E
+  = a/m`； - 精度（accuracy）：`1 - a/m`；
+tags:
+- 模型
+- 模型评估
 ---
 
 **论如何成为一个优秀的瓜农**

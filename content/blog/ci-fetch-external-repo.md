@@ -7,7 +7,7 @@ categories: [工程实践]
 tags: [Hugo, GitHub Pages, CI, OINK]
 ---
 
-我想把另一个持续更新的资料库（[MIT-6.046J-Algorithms](https://github.com/Tao31415/MIT-6.046J-Algorithms)，约 112 MB、453 个文件，入口是根目录的 `index.html`）完整挂到本站的「算法」栏目下。要求是 notes 仓库本身别背这份体积，也别因为上游更新而反复改 notes 代码。
+我想把另一个持续更新的资料库（[MIT-Algorithms](https://github.com/Tao31415/MIT-Algorithms)，约 112 MB、453 个文件，入口是根目录的 `index.html`）完整挂到本站的「算法」栏目下。要求是 notes 仓库本身别背这份体积，也别因为上游更新而反复改 notes 代码。
 
 ## 先比较三种做法 {#options}
 
@@ -23,7 +23,7 @@ tags: [Hugo, GitHub Pages, CI, OINK]
 - name: Fetch algorithms archive
   uses: actions/checkout@v4
   with:
-    repository: Tao31415/MIT-6.046J-Algorithms
+    repository: Tao31415/MIT-Algorithms
     ref: main
     path: static/algorithms
     fetch-depth: 1

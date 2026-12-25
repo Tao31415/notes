@@ -43,7 +43,7 @@ jobs:
       - name: Fetch algorithms archive
         uses: actions/checkout@v4
         with:
-          repository: Tao31415/MIT-6.046J-Algorithms
+          repository: Tao31415/MIT-Algorithms
           ref: main
           path: static/algorithms
           fetch-depth: 1

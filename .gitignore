@@ -4,6 +4,8 @@
 /.hugo_cache/
 .DS_Store
 /static/algorithms/
+/static/boot-animation/
+/static/jvm-animation/
 /static/unkernel/
 /hugo.local.yml
 go.work

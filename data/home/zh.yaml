@@ -1,17 +1,34 @@
 sections:
   - hero
-  - type: algorithms
-    partial: landing/sections/algorithms.html
+  - type: projects
+    partial: landing/sections/projects.html
   - type: latest-posts
     partial: landing/sections/latest-posts.html
 
-algorithms:
-  eyebrow: 算法资料库
-  title: MIT 6.046J / 6.006
-  desc: 从讲义、逐字稿到作业与交互可视化，把两门经典算法课的资料收进一张可检索的索引。
-  meta: [Slides, Transcripts, Problem Sets, Visualizers]
-  url: algorithms/
-  label: 打开算法资料库
+projects:
+  columns: 3
+  items:
+    - visual: algorithms
+      badge: 6.046J · 6.006
+      title: 算法资料库
+      desc: 从讲义、逐字稿到作业与交互可视化，两门经典算法课收进一张可检索的索引。
+      meta: [Slides, Transcripts, Visualizers]
+      url: algorithms/
+      label: 打开算法资料库
+    - visual: boot
+      badge: Linux 0.11 · 320 帧
+      title: Linux 0.11 启动动画
+      desc: 从 BIOS/MBR 加电到 Hello, world! 上屏，逐帧还原实模式到分页保护模式。
+      meta: [BIOS/MBR, Protected Mode, VGA]
+      url: boot-animation/
+      label: 观看启动流程
+    - visual: jvm
+      badge: HotSpot JDK 17 · 352 帧
+      title: JVM 运行动画
+      desc: 跟着字节码走完类装载、G1 堆、动态分派、多线程与 JNI 调用，数据全部实测。
+      meta: [ClassLoader, G1 Heap, Bytecode, JNI]
+      url: jvm-animation/
+      label: 观看 JVM 运行
 
 latest-posts:
   eyebrow: 最新文章

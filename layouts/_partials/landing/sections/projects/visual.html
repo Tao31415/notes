@@ -1,0 +1,223 @@
+{{- /* 站点自有分区：三张项目卡内嵌的纯 SVG/CSS 动态可视化。 */ -}}
+{{- if eq .name "algorithms" -}}
+<svg class="pj-svg pj-svg--alg" viewBox="0 0 400 200" role="img" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="pj-alg-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M22 0H0V22" fill="none" stroke="currentColor" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="pj-alg-glow" cx="72%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity=".22"/>
+      <stop offset="55%" stop-color="#6366f1" stop-opacity=".10"/>
+      <stop offset="100%" stop-color="#0b1020" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pj-alg-path" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <filter id="pj-alg-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="400" height="200" rx="12" fill="#0b1020"/>
+  <rect width="400" height="200" rx="12" fill="url(#pj-alg-glow)"/>
+  <rect width="400" height="200" rx="12" fill="url(#pj-alg-grid)"/>
+  <g class="pj-alg-edges">
+    <path d="M40 150 L105 78 M40 150 L112 162 M105 78 L180 38 M105 78 L190 128 M112 162 L190 128 M180 38 L265 74 M190 128 L265 74 M190 128 L275 158 M265 74 L355 112 M275 158 L355 112"/>
+  </g>
+  <path class="pj-alg-best" d="M40 150 L105 78 L180 38 L265 74 L355 112" filter="url(#pj-alg-blur)"/>
+  <g class="pj-alg-nodes">
+    <g transform="translate(40 150)"><circle class="pj-alg-ring" r="13"/><circle class="pj-alg-node" r="8.5"/><text y="3.2">A</text></g>
+    <g transform="translate(105 78)"><circle class="pj-alg-ring" r="13"/><circle class="pj-alg-node" r="8.5"/><text y="3.2">B</text></g>
+    <g transform="translate(112 162)"><circle class="pj-alg-ring" r="13"/><circle class="pj-alg-node" r="8.5"/><text y="3.2">C</text></g>
+    <g transform="translate(180 38)"><circle class="pj-alg-ring" r="13"/><circle class="pj-alg-node" r="8.5"/><text y="3.2">D</text></g>
+    <g transform="translate(190 128)"><circle class="pj-alg-ring" r="13"/><circle class="pj-alg-node" r="8.5"/><text y="3.2">E</text></g>
+    <g transform="translate(265 74)"><circle class="pj-alg-ring" r="13"/><circle class="pj-alg-node" r="8.5"/><text y="3.2">F</text></g>
+    <g transform="translate(275 158)"><circle class="pj-alg-ring" r="13"/><circle class="pj-alg-node" r="8.5"/><text y="3.2">G</text></g>
+    <g transform="translate(355 112)"><circle class="pj-alg-ring" r="13"/><circle class="pj-alg-node pj-alg-node--end" r="8.5"/><text y="3.2">H</text></g>
+  </g>
+  <circle class="pj-pulse" r="4.5" fill="#e0f2fe" filter="url(#pj-alg-blur)">
+    <animateMotion dur="4.2s" repeatCount="indefinite" rotate="auto"
+      path="M40 150 L105 78 L180 38 L265 74 L355 112"/>
+  </circle>
+  <text class="pj-svg-label" x="14" y="188">SHORTEST PATH · A → H</text>
+  <text class="pj-svg-label pj-svg-label--accent" x="386" y="188" text-anchor="end">O(V log V)</text>
+</svg>
+{{- else if eq .name "boot" -}}
+<svg class="pj-svg pj-svg--boot" viewBox="0 0 400 200" role="img" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="pj-boot-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M22 0H0V22" fill="none" stroke="currentColor" stroke-opacity=".06" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="pj-boot-glow" cx="82%" cy="72%" r="70%">
+      <stop offset="0%" stop-color="#e3b341" stop-opacity=".18"/>
+      <stop offset="55%" stop-color="#58a6ff" stop-opacity=".10"/>
+      <stop offset="100%" stop-color="#0b1020" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pj-boot-scan-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#7dd3fc" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="pj-boot-blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="400" height="200" rx="12" fill="#0b1020"/>
+  <rect width="400" height="200" rx="12" fill="url(#pj-boot-glow)"/>
+  <rect width="400" height="200" rx="12" fill="url(#pj-boot-grid)"/>
+
+  <!-- 启动流水线：MBR → bootsect → setup → head.s → main.c → shell -->
+  <g class="pj-boot-pipe">
+    <path class="pj-flow" d="M68 26 H76 M132 26 H140 M196 26 H204 M260 26 H268 M324 26 H332"/>
+    <g class="pj-boot-chip"><rect x="12" y="12" width="56" height="28" rx="6"/><text x="40" y="29.5">MBR</text></g>
+    <g class="pj-boot-chip"><rect x="76" y="12" width="56" height="28" rx="6"/><text x="104" y="29.5">bootsect</text></g>
+    <g class="pj-boot-chip"><rect x="140" y="12" width="56" height="28" rx="6"/><text x="168" y="29.5">setup</text></g>
+    <g class="pj-boot-chip"><rect x="204" y="12" width="56" height="28" rx="6"/><text x="232" y="29.5">head.s</text></g>
+    <g class="pj-boot-chip"><rect x="268" y="12" width="56" height="28" rx="6"/><text x="296" y="29.5">main.c</text></g>
+    <g class="pj-boot-chip"><rect x="332" y="12" width="56" height="28" rx="6"/><text x="360" y="29.5">shell</text></g>
+    <rect class="pj-boot-scan" x="12" y="10" width="2" height="32" fill="url(#pj-boot-scan-grad)"/>
+  </g>
+
+  <!-- 模式切换条 -->
+  <g class="pj-boot-modes">
+    <rect x="12" y="48" width="64" height="16" rx="4"/><text x="44" y="59">REAL 16b</text>
+    <path class="pj-flow" d="M78 56 H92"/>
+    <rect class="pj-boot-mode--hot" x="94" y="48" width="64" height="16" rx="4"/><text x="126" y="59">CR0.PE</text>
+    <path class="pj-flow" d="M160 56 H174"/>
+    <rect class="pj-boot-mode--hot pj-boot-mode--late" x="176" y="48" width="64" height="16" rx="4"/><text x="208" y="59">CR0.PG</text>
+    <text class="pj-boot-addr" x="388" y="59" text-anchor="end">0x7C00 → 0x90000 → 0x00000</text>
+  </g>
+
+  <!-- 物理内存分段 -->
+  <g class="pj-boot-panel">
+    <rect x="12" y="72" width="212" height="88" rx="8"/>
+    <text class="pj-boot-panel__title" x="21" y="85">PHYS MEM · 0–1MB</text>
+    <rect x="20" y="92" width="196" height="12" rx="3" fill="#1f6feb" fill-opacity=".35"/>
+    <rect class="pj-boot-glint" x="20" y="92" width="196" height="12" rx="3" fill="#58a6ff" style="--d: 0s"/>
+    <text class="pj-boot-seg-label" x="25" y="101">0x7C00  bootsect</text>
+
+    <rect x="20" y="108" width="196" height="12" rx="3" fill="#9e6a03" fill-opacity=".40"/>
+    <rect class="pj-boot-glint" x="20" y="108" width="196" height="12" rx="3" fill="#e3b341" style="--d: .5s"/>
+    <text class="pj-boot-seg-label" x="25" y="117">0x90000  setup</text>
+
+    <rect x="20" y="124" width="196" height="15" rx="3" fill="#2ea043" fill-opacity=".38"/>
+    <rect class="pj-boot-glint" x="20" y="124" width="196" height="15" rx="3" fill="#4ade80" style="--d: 1s"/>
+    <text class="pj-boot-seg-label" x="25" y="134.5">0x10000  kernel .text/.data</text>
+
+    <rect x="20" y="143" width="196" height="11" rx="3" fill="#2ea043" fill-opacity=".20"/>
+    <rect class="pj-boot-glint" x="20" y="143" width="196" height="11" rx="3" fill="#86efac" style="--d: 1.5s"/>
+    <text class="pj-boot-seg-label" x="25" y="151.5">3450 buffers · mem_map[]</text>
+  </g>
+
+  <!-- VGA 文本显存 -->
+  <g class="pj-boot-panel pj-boot-panel--vga">
+    <rect x="232" y="72" width="156" height="88" rx="8"/>
+    <text class="pj-boot-panel__title pj-boot-panel__title--vga" x="240" y="85">VGA 0xB8000 · 80×25</text>
+    <path class="pj-flow" d="M224 116 H232"/>
+    <text class="pj-boot-vga-dim" x="240" y="102">Loading system ...</text>
+    <text class="pj-boot-vga-dim" x="240" y="114">Partition table ok.</text>
+    <text class="pj-boot-vga-prompt" x="240" y="135">[/usr/root]#</text>
+    <text class="pj-boot-vga-text" x="309" y="135"><tspan class="pj-char" style="--i:0">H</tspan><tspan class="pj-char" style="--i:1">e</tspan><tspan class="pj-char" style="--i:2">l</tspan><tspan class="pj-char" style="--i:3">l</tspan><tspan class="pj-char" style="--i:4">o</tspan><tspan class="pj-char" style="--i:5">,</tspan><tspan class="pj-char" style="--i:6"> </tspan><tspan class="pj-char" style="--i:7">w</tspan><tspan class="pj-char" style="--i:8">o</tspan><tspan class="pj-char" style="--i:9">r</tspan><tspan class="pj-char" style="--i:10">l</tspan><tspan class="pj-char" style="--i:11">d</tspan><tspan class="pj-char" style="--i:12">!</tspan></text>
+    <rect class="pj-boot-cursor" x="376" y="125" width="5" height="11" rx="1"/>
+    <path class="pj-boot-scanlines" d="M234 92 H386 M234 96 H386 M234 100 H386 M234 104 H386 M234 108 H386 M234 112 H386 M234 116 H386 M234 120 H386 M234 124 H386 M234 128 H386 M234 132 H386 M234 136 H386 M234 140 H386 M234 144 H386 M234 148 H386 M234 152 H386 M234 156 H386"/>
+  </g>
+
+  <!-- 底部执行进度轨 -->
+  <path class="pj-boot-rail" d="M20 176 H380"/>
+  <circle class="pj-pulse" r="4" fill="#e3b341" filter="url(#pj-boot-blur)">
+    <animateMotion dur="3.6s" repeatCount="indefinite" path="M20 176 H380"/>
+  </circle>
+  <text class="pj-svg-label" x="14" y="194">320 FRAMES · 10 PHASES</text>
+  <text class="pj-svg-label pj-svg-label--accent" x="386" y="194" text-anchor="end">BIOS → HELLO</text>
+</svg>
+{{- else -}}
+<svg class="pj-svg pj-svg--jvm" viewBox="0 0 400 200" role="img" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="pj-jvm-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M22 0H0V22" fill="none" stroke="currentColor" stroke-opacity=".06" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="pj-jvm-glow" cx="28%" cy="18%" r="76%">
+      <stop offset="0%" stop-color="#8e44bd" stop-opacity=".22"/>
+      <stop offset="55%" stop-color="#58a6ff" stop-opacity=".10"/>
+      <stop offset="100%" stop-color="#0b1020" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="pj-jvm-blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="400" height="200" rx="12" fill="#0b1020"/>
+  <rect width="400" height="200" rx="12" fill="url(#pj-jvm-glow)"/>
+  <rect width="400" height="200" rx="12" fill="url(#pj-jvm-grid)"/>
+
+  <!-- 类装载链路 -->
+  <g class="pj-jvm-pipe">
+    <path class="pj-flow" d="M100 26 H116 M212 26 H228"/>
+    <g class="pj-jvm-chip">
+      <rect x="12" y="12" width="88" height="28" rx="6"/>
+      <text x="56" y="24">Hello.class</text>
+      <text class="pj-jvm-chip__sub" x="56" y="34">CA FE BA BE · 61</text>
+    </g>
+    <g class="pj-jvm-chip">
+      <rect x="116" y="12" width="96" height="28" rx="6"/>
+      <text x="164" y="24">ClassLoader</text>
+      <text class="pj-jvm-chip__sub" x="164" y="34">loadClass → defineClass</text>
+    </g>
+    <g class="pj-jvm-chip pj-jvm-chip--meta">
+      <rect x="228" y="12" width="160" height="28" rx="6"/>
+      <text x="308" y="24">Metaspace · 930 classes</text>
+      <text class="pj-jvm-chip__sub" x="308" y="34">Constant Pool / Klass / Method</text>
+    </g>
+    <circle class="pj-pulse" r="4" fill="#c4b5fd" filter="url(#pj-jvm-blur)">
+      <animateMotion dur="3.2s" repeatCount="indefinite" path="M100 26 H228"/>
+    </circle>
+  </g>
+
+  <!-- G1 堆区域 -->
+  <g class="pj-jvm-panel">
+    <rect x="12" y="50" width="222" height="94" rx="8"/>
+    <text class="pj-jvm-panel__title" x="20" y="63">G1 HEAP · 64MB · 1MB REGIONS</text>
+    <g class="pj-jvm-regions">
+      <rect x="20" y="70" width="46" height="24" rx="4" class="pj-jvm-region pj-jvm-region--eden" style="--d:0s"/><text x="43" y="85">Eden</text>
+      <rect x="72" y="70" width="46" height="24" rx="4" class="pj-jvm-region pj-jvm-region--eden" style="--d:.35s"/><text x="95" y="85">Eden</text>
+      <rect x="124" y="70" width="46" height="24" rx="4" class="pj-jvm-region pj-jvm-region--eden" style="--d:.7s"/><text x="147" y="85">Eden</text>
+      <rect x="176" y="70" width="46" height="24" rx="4" class="pj-jvm-region pj-jvm-region--surv" style="--d:1.05s"/><text x="199" y="85">Surv</text>
+      <rect x="20" y="98" width="46" height="24" rx="4" class="pj-jvm-region pj-jvm-region--old" style="--d:1.4s"/><text x="43" y="113">Old</text>
+      <rect x="72" y="98" width="46" height="24" rx="4" class="pj-jvm-region pj-jvm-region--old" style="--d:1.75s"/><text x="95" y="113">Old</text>
+      <rect x="124" y="98" width="46" height="24" rx="4" class="pj-jvm-region pj-jvm-region--old" style="--d:2.1s"/><text x="147" y="113">Old</text>
+      <rect x="176" y="98" width="46" height="24" rx="4" class="pj-jvm-region pj-jvm-region--free"/><text x="199" y="113">Free</text>
+    </g>
+    <text class="pj-jvm-panel__foot" x="20" y="137">Eden → Survivor → Old · Compressed Oops</text>
+  </g>
+
+  <!-- 线程与字节码执行 -->
+  <g class="pj-jvm-panel">
+    <rect x="242" y="50" width="146" height="94" rx="8"/>
+    <text class="pj-jvm-panel__title" x="250" y="63">THREADS · BYTECODE</text>
+    <rect class="pj-jvm-thread" x="250" y="70" width="64" height="16" rx="3"/><text x="282" y="81">main</text>
+    <rect class="pj-jvm-thread pj-jvm-thread--alt" x="250" y="90" width="64" height="16" rx="3"/><text x="282" y="101">VM Thread</text>
+    <rect class="pj-jvm-thread" x="250" y="110" width="64" height="16" rx="3"/><text x="282" y="121">GC Thread</text>
+    <path class="pj-flow" d="M316 78 H324"/>
+    <text class="pj-jvm-bc" x="326" y="78">getstatic #2</text>
+    <text class="pj-jvm-bc" x="326" y="98">ldc #3</text>
+    <text class="pj-jvm-bc" x="326" y="118">invokevirtual</text>
+    <rect class="pj-jvm-pc" x="322" y="69" width="60" height="13" rx="3"/>
+  </g>
+
+  <!-- JNI 与控制台输出 -->
+  <g class="pj-jvm-jni">
+    <rect x="12" y="152" width="120" height="26" rx="6"/>
+    <text x="72" y="168">JNI → libjnidemo.so</text>
+    <path class="pj-flow pj-jvm-jni-link" d="M132 165 H144"/>
+    <rect class="pj-jvm-term" x="144" y="150" width="244" height="30" rx="6"/>
+    <text class="pj-jvm-term-dim" x="152" y="161">$ java Hello</text>
+    <text class="pj-jvm-term-text" x="152" y="175"><tspan class="pj-char" style="--i:0">H</tspan><tspan class="pj-char" style="--i:1">e</tspan><tspan class="pj-char" style="--i:2">l</tspan><tspan class="pj-char" style="--i:3">l</tspan><tspan class="pj-char" style="--i:4">o</tspan><tspan class="pj-char" style="--i:5">,</tspan><tspan class="pj-char" style="--i:6"> </tspan><tspan class="pj-char" style="--i:7">w</tspan><tspan class="pj-char" style="--i:8">o</tspan><tspan class="pj-char" style="--i:9">r</tspan><tspan class="pj-char" style="--i:10">l</tspan><tspan class="pj-char" style="--i:11">d</tspan></text>
+    <rect class="pj-boot-cursor" x="209" y="166" width="4.5" height="10" rx="1"/>
+  </g>
+  <text class="pj-svg-label" x="14" y="194">4 SCENES · 18 PHASES</text>
+  <text class="pj-svg-label pj-svg-label--accent" x="386" y="194" text-anchor="end">JDK 17 · 352 FRAMES</text>
+</svg>
+{{- end -}}

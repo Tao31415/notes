@@ -10,7 +10,7 @@
   - 构建：`export GOWORK=off HUGO_MODULE_WORKSPACE=off; hugo --cleanDestinationDir --gc --minify --environment production --printPathWarnings`
   - 不要把 `HUGO_MODULE_REPLACEMENTS` 设为空字符串；空值会让 Hugo 报 `invalid module.replacements`。
 - 主题版本固定在 `go.mod` / `go.sum` 的 `github.com/pgsty/oink v1.9.1`，不跟踪 `main`。构建前可用 `hugo mod graph | grep github.com/pgsty/oink` 核对。
-- 「算法」栏目不进入本仓库：CI 在构建前用 `actions/checkout` 把 `Tao31415/MIT-6.046J-Algorithms` 的 `main` 浅克隆到 `static/algorithms/`，并删除嵌套 `.git`（否则 Hugo 会把 ~100 MB 的 `.git` 复制进 `public/`）。本地预览用 `hugo.local.yml`（已 gitignore）通过 `module.mounts` 挂载本机仓库，命令为 `hugo serve --config hugo.yml,hugo.local.yml -d /tmp/hugo-dev`；不要直接把仓库软链接到 `static/`，Hugo 不会跟随 `static/` 下的软链接。
+- 「算法」「启动动画」「JVM 动画」栏目不进入本仓库：CI 在构建前用 `actions/checkout` 分别把 `Tao31415/MIT-6.046J-Algorithms`、`Tao31415/boot-animation`、`Tao31415/jvm-animation` 的 `main` 浅克隆到 `static/algorithms/`、`static/boot-animation/`、`static/jvm-animation/`，并删除嵌套 `.git`（否则 Hugo 会把 `.git` 复制进 `public/`）；两个动画仓库只保留 `index.html`、`css/`、`js/` 运行时文件，不把 `panim/`、`tools/`、`test/` 等开发产物带进 Pages。后两个动画仓库也是 `Tao` 主仓库在 `src/boot-animation`、`src/jvm-animation` 的 git submodule，页面顶部均有「← 返回笔记主页」导航条（`href="../"` 指向 `/notes/`）。本地预览用 `hugo.local.yml`（已 gitignore）通过 `module.mounts` 挂载本机仓库，命令为 `hugo serve --config hugo.yml,hugo.local.yml -d /tmp/hugo-dev`；不要直接把仓库软链接到 `static/`，Hugo 不会跟随 `static/` 下的软链接。
 
 ## 目录结构
 
@@ -18,7 +18,7 @@
 | --- | --- |
 | `hugo.yml` | 唯一站点配置：中文单语言、Goldmark（含数学 passthrough）、Slate 预设、深色模式、搜索、输出格式、OINK 模块导入 |
 | `go.mod` / `go.sum` | 固定 OINK v1.9.1 |
-| `data/home/zh.yaml` | 数据驱动首页：`hero` + 自定义 `latest-posts` 分区 |
+| `data/home/zh.yaml` | 数据驱动首页：`hero` + 一行三卡的 `projects` 分区 + 自定义 `latest-posts` 分区 |
 | `content/blog/` | 博客栏目（`_index.md` 定义 `type: blog` 与 `cascade`）；新文章放这里 |
 | `content/notes/` | Docs 阅读外壳栏目，当前仅保留 `_index.md`（顶栏未显示） |
 | `content/dev/` | 历史文章归档（`sidebar_root_for: self`，`type: blog`，卡片索引） |
@@ -28,11 +28,11 @@
 | `layouts/_partials/` | **站点自有代码**，见下节 |
 | `.github/workflows/deploy.yml` | GitHub Pages 自动构建与部署（push 到 `main`） |
 
-`.gitignore` 排除 `public/`、`resources/`、`.hugo_build.lock`、`.hugo_cache/`、`go.work*`、`.DS_Store`，不要提交这些产物。
+`.gitignore` 排除 `public/`、`resources/`、`.hugo_build.lock`、`.hugo_cache/`、`go.work*`、`.DS_Store` 及 CI 拉取的 `static/{algorithms,boot-animation,jvm-animation,unkernel}/`，不要提交这些产物。
 
 ## 站点自有扩展（非主题代码）
 
-以下两个文件是本站点编写/覆盖的代码，升级 OINK 时需要复核，不要当成主题文件直接丢弃：
+以下文件是本站点编写/覆盖的代码，升级 OINK 时需要复核，不要当成主题文件直接丢弃：
 
 1. `layouts/_partials/landing/sections/latest-posts.html`
    - 由 `data/home/zh.yaml` 中 `sections` 的 `partial: landing/sections/latest-posts.html` 调用。
@@ -41,9 +41,9 @@
 2. `layouts/_partials/scripts/math.html`
    - 从 OINK v1.9.1 同名 partial 复制并覆盖，给 `transform.ToMath` 增加 `"strict" "ignore"` 与 `"throwOnError" false`。
    - 原因：`content/dev/` 旧文中的 TeX 含全角中文标点、`\boldsymbol` 无花括号作下标等简写，KaTeX 严格模式会报 100+ 告警并回退为源码；放宽后 0 告警且构建期渲染为 KaTeX HTML/MathML。
-3. `layouts/_partials/landing/sections/algorithms.html` + `assets/css/project.css`
-   - 由 `data/home/zh.yaml` 中 `sections` 的 `partial: landing/sections/algorithms.html` 调用，渲染指向 `/notes/algorithms/` 的入口卡。
-   - 卡片内嵌纯 SVG/CSS 的动态最短路图（流动虚线、脉冲光点、节点扩散环），无外部脚本或 CDN，遵循 `prefers-reduced-motion`。文案与链接在 `data/home/zh.yaml` 的 `algorithms` 键中调整；样式在 `assets/css/project.css`（OINK 会自动在主题样式表之后加载）。
+3. `layouts/_partials/landing/sections/projects.html` + `layouts/_partials/landing/sections/projects/visual.html` + `assets/css/project.css`
+   - 由 `data/home/zh.yaml` 中 `sections` 的 `partial: landing/sections/projects.html` 调用，桌面端一行三张入口卡，分别指向 `/notes/algorithms/`、`/notes/boot-animation/`、`/notes/jvm-animation/`，无大 section 标题。
+   - `visual.html` 按 `visual` 字段输出三张纯 SVG/CSS 动态图：最短路（流动虚线、脉冲光点、节点扩散环）、Linux 0.11 启动（阶段流水线、扫描光束、内存分段、VGA 打字终端）、JVM 运行（类装载、G1 堆区域、字节码 PC 步进、JNI 与控制台）。无外部脚本或 CDN，遵循 `prefers-reduced-motion`。文案、顺序与链接在 `data/home/zh.yaml` 的 `projects.items` 中调整；样式在 `assets/css/project.css`（OINK 会自动在主题样式表之后加载）。
 
 ## 关键配置决策
 

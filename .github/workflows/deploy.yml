@@ -47,8 +47,28 @@ jobs:
           ref: main
           path: static/algorithms
           fetch-depth: 1
+      - name: Fetch boot-animation archive
+        uses: actions/checkout@v4
+        with:
+          repository: Tao31415/boot-animation
+          ref: main
+          path: static/boot-animation
+          fetch-depth: 1
+      - name: Fetch jvm-animation archive
+        uses: actions/checkout@v4
+        with:
+          repository: Tao31415/jvm-animation
+          ref: main
+          path: static/jvm-animation
+          fetch-depth: 1
       - name: Remove nested .git
-        run: rm -rf static/algorithms/.git
+        run: rm -rf static/algorithms/.git static/boot-animation/.git static/jvm-animation/.git
+      - name: Keep animation runtime files only
+        run: |
+          for d in boot-animation jvm-animation; do
+            find "static/$d" -mindepth 1 -maxdepth 1 \
+              ! -name index.html ! -name css ! -name js -exec rm -rf {} +
+          done
       - name: Fetch unkernel minimal bundle
         env:
           GH_TOKEN: ${{ github.token }}

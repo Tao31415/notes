@@ -1,0 +1,29 @@
+{{- /* 站点自有分区：一行三张交互项目入口卡，内嵌纯 SVG/CSS 动态可视化，无外部脚本。 */ -}}
+{{- $page := .page -}}
+{{- $data := .data -}}
+{{- $id := .id -}}
+<section id="{{ $id }}" class="td-landing-section projects-section" aria-label="交互项目">
+  <div class="td-site-container">
+    <div class="projects-grid" style="--projects-columns: {{ $data.columns | default 3 }}">
+      {{- range $item := $data.items }}
+      {{- $href := partial "landing/url.html" (dict "page" $page "value" $item.url) | default $item.url -}}
+      <a class="project-card project-card--{{ $item.visual }}" href="{{ $href }}" aria-label="{{ $item.title }} — {{ $item.label | default "打开" }}">
+        <div class="project-card__visual" aria-hidden="true">
+          {{- partial "landing/sections/projects/visual.html" (dict "name" $item.visual) -}}
+        </div>
+        <div class="project-card__body">
+          <div class="project-card__badge"><span class="project-card__dot" aria-hidden="true"></span>{{ $item.badge }}</div>
+          <h3 class="project-card__title">{{ $item.title }}</h3>
+          <p class="project-card__desc">{{ $item.desc }}</p>
+          {{- with $item.meta }}
+          <ul class="project-card__tags">
+            {{- range . }}<li>{{ . }}</li>{{ end }}
+          </ul>
+          {{- end }}
+          <span class="project-card__action">{{ $item.label | default "打开" }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </div>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>

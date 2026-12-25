@@ -144,7 +144,7 @@ $$
 假设对网络的权重添加随机扰动$\epsilon_{\boldsymbol{w}} \in N(\boldsymbol{\epsilon};0,\eta\boldsymbol{I})$，那么我们的目标函数变为：
 
 $$
-\tilde{J}_{\boldsymbol{W}} = \mathbb{E}_{p(\boldsymbol{x}, y, \epsilon_\boldsymbol{W})}[(\hat{y}_{\epsilon_\boldsymbol{W}}(\boldsymbol{x}) - y)^2]
+\tilde{J}_{\boldsymbol{W}} = \mathbb{E}_{p(\boldsymbol{x}, y, \epsilon_{\boldsymbol{W}})}[(\hat{y}_{\epsilon_{\boldsymbol{W}}}(\boldsymbol{x}) - y)^2]
 $$
 
 它推动模型进入对权重小的变化相对不敏感的区域，找到的点不只是极小点，还是由平坦区域所包围的极小点。

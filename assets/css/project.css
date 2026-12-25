@@ -1,0 +1,214 @@
+/* 站点自有样式：首页「算法资料库」入口卡与动态最短路可视化。 */
+
+.alg-section {
+  --alg-accent: #22d3ee;
+  --alg-ink: #e2e8f0;
+}
+
+.alg-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border: 1px solid rgba(148, 163, 184, .24);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #0f172a 0%, #111c33 55%, #0b1020 100%);
+  color: var(--alg-ink);
+  text-decoration: none;
+  box-shadow: 0 14px 40px -24px rgba(15, 23, 42, .8);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  overflow: hidden;
+}
+
+.alg-card:hover,
+.alg-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(34, 211, 238, .55);
+  box-shadow: 0 22px 48px -22px rgba(34, 211, 238, .35);
+  color: var(--alg-ink);
+  text-decoration: none;
+}
+
+.alg-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .75rem;
+  letter-spacing: .04em;
+  color: #93c5fd;
+  margin-bottom: .9rem;
+}
+
+.alg-card__dot {
+  width: .45rem;
+  height: .45rem;
+  border-radius: 50%;
+  background: var(--alg-accent);
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, .18);
+  animation: alg-blink 2.4s ease-in-out infinite;
+}
+
+.alg-card__title {
+  margin: 0 0 .75rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  background: linear-gradient(92deg, #f8fafc 10%, #67e8f9 65%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.alg-card__desc {
+  margin: 0 0 1.15rem;
+  max-width: 42ch;
+  color: #b6c2d4;
+  line-height: 1.7;
+  font-size: .95rem;
+}
+
+.alg-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.35rem;
+}
+
+.alg-card__tags li {
+  font-size: .72rem;
+  padding: .25rem .6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, .28);
+  background: rgba(148, 163, 184, .08);
+  color: #cbd5e1;
+}
+
+.alg-card__action {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .88rem;
+  font-weight: 600;
+  color: #67e8f9;
+}
+
+.alg-card__action i {
+  transition: transform .25s ease;
+}
+
+.alg-card:hover .alg-card__action i,
+.alg-card:focus-visible .alg-card__action i {
+  transform: translateX(4px);
+}
+
+.alg-card__visual {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, .16);
+}
+
+.alg-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: #94a3b8;
+}
+
+.alg-edges path {
+  fill: none;
+  stroke: rgba(148, 163, 184, .35);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 6;
+  animation: alg-flow 12s linear infinite;
+}
+
+.alg-best {
+  fill: none;
+  stroke: url(#alg-path);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 10 7;
+  animation: alg-flow 1.6s linear infinite;
+}
+
+.alg-node {
+  fill: #0f172a;
+  stroke: #7dd3fc;
+  stroke-width: 1.8;
+}
+
+.alg-node--end {
+  fill: #164e63;
+  stroke: #a5f3fc;
+}
+
+.alg-ring {
+  fill: none;
+  stroke: #22d3ee;
+  stroke-width: 1;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: alg-ring 3.2s ease-out infinite;
+}
+
+.alg-nodes g:nth-child(2) .alg-ring { animation-delay: .4s; }
+.alg-nodes g:nth-child(4) .alg-ring { animation-delay: .8s; }
+.alg-nodes g:nth-child(6) .alg-ring { animation-delay: 1.2s; }
+.alg-nodes g:nth-child(8) .alg-ring { animation-delay: 1.6s; }
+
+.alg-nodes text {
+  font: 600 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  fill: #e2e8f0;
+  text-anchor: middle;
+  letter-spacing: .02em;
+}
+
+.alg-label {
+  font: 500 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  fill: #64748b;
+  letter-spacing: .14em;
+}
+
+.alg-label--right {
+  fill: #38bdf8;
+}
+
+@keyframes alg-flow {
+  to { stroke-dashoffset: -68; }
+}
+
+@keyframes alg-ring {
+  0% { transform: scale(.75); opacity: .7; }
+  70%, 100% { transform: scale(1.75); opacity: 0; }
+}
+
+@keyframes alg-blink {
+  50% { opacity: .55; box-shadow: 0 0 0 7px rgba(34, 211, 238, .06); }
+}
+
+@media (max-width: 767.98px) {
+  .alg-card {
+    grid-template-columns: 1fr;
+  }
+
+  .alg-card__visual {
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alg-card,
+  .alg-card__action i,
+  .alg-edges path,
+  .alg-best,
+  .alg-ring,
+  .alg-card__dot {
+    animation: none;
+    transition: none;
+  }
+}

@@ -74,7 +74,7 @@ $$
 $$
 P(\boldsymbol{v}, \boldsymbol{h}) = \frac{\exp (-E(\boldsymbol{v}, \boldsymbol{h}))}{Z}
 \\
-Z = \sum_\boldsymbol{v}\sum_\boldsymbol{h}\exp \{ -E(\boldsymbol{v},\boldsymbol{h}) \}
+Z = \sum_{\boldsymbol{v}}\sum_{\boldsymbol{h}}\exp \{ -E(\boldsymbol{v},\boldsymbol{h}) \}
 $$
 
 显然，若能穷举状态，则计算$Z$是很方便的，但是问题在于很难穷举所有状态，因此需要更好的方法计算$Z$。
@@ -148,7 +148,7 @@ $$
 $$
 P(\boldsymbol{v}) = \sum_{\boldsymbol{h}}P(\boldsymbol{v}, \boldsymbol{h})
 \\
-= \sum_\boldsymbol{h}\frac{\exp(-E(\boldsymbol{v}, \boldsymbol{h}))}{Z}
+= \sum_{\boldsymbol{h}}\frac{\exp(-E(\boldsymbol{v}, \boldsymbol{h}))}{Z}
 \\
 =\frac{\exp(-F(\boldsymbol{v}))}{\sum_v\exp(-F(v))}
 $$
@@ -164,7 +164,7 @@ $$
 若隐藏层神经元数量为$n$，我们可以得到
 
 $$
-p_n(\boldsymbol{v}) = \frac{\sum_\boldsymbol{h}\exp(-E_n(\boldsymbol{v}, \boldsymbol{h}))}{Z_n}
+p_n(\boldsymbol{v}) = \frac{\sum_{\boldsymbol{h}}\exp(-E_n(\boldsymbol{v}, \boldsymbol{h}))}{Z_n}
 \\
 =\frac{\prod^n_{i=1}\sum^1_{h_i=0}\exp(c_ih_i + h_i\boldsymbol{v}^T\boldsymbol{W}_{:,i})}{Z_n}
 \\

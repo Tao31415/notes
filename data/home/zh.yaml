@@ -1,7 +1,17 @@
 sections:
   - hero
+  - type: algorithms
+    partial: landing/sections/algorithms.html
   - type: latest-posts
     partial: landing/sections/latest-posts.html
+
+algorithms:
+  eyebrow: 算法资料库
+  title: MIT 6.046J / 6.006
+  desc: 从讲义、逐字稿到作业与交互可视化，把两门经典算法课的资料收进一张可检索的索引。
+  meta: [Slides, Transcripts, Problem Sets, Visualizers]
+  url: algorithms/
+  label: 打开算法资料库
 
 latest-posts:
   eyebrow: 最新文章

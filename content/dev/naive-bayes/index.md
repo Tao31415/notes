@@ -30,7 +30,7 @@ $$
 我们的任务是寻找一个判定准则：$h:X \rightarrow Y$以最小化总体风险
 
 $$
-R(h) = \mathbb{E}_\boldsymbol{x}[R(h(\boldsymbol{x})|\boldsymbol{x})]
+R(h) = \mathbb{E}_{\boldsymbol{x}}[R(h(\boldsymbol{x})|\boldsymbol{x})]
 $$
 
 显然，为了最小化总体风险，只需要在每个样本上选择那个能使条件风险$R(c|\boldsymbol{x})$最小的类别标记，即

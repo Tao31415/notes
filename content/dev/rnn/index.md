@@ -176,16 +176,16 @@ $\tanh$求导参考`深度学习-激活函数`，其中$diag(1-(\boldsymbol{h}^{
 其他参数是时间步共享的，那么需要使用$t$时刻的虚拟变量$\boldsymbol{W}^{(t)}$作为$\boldsymbol{W}$的副本，然后计算在时间步$t$权重对梯度的贡献。
 
 $$
-\bigtriangledown_\boldsymbol{c}L = \sum_t(\frac{\partial \boldsymbol{o}^{(t)}}{\partial \boldsymbol{c}})^T\bigtriangledown_{\boldsymbol{o}^{(t)}}L = \sum_t\bigtriangledown_{\boldsymbol{o}^{(t)}}L
+\bigtriangledown_{\boldsymbol{c}}L = \sum_t(\frac{\partial \boldsymbol{o}^{(t)}}{\partial \boldsymbol{c}})^T\bigtriangledown_{\boldsymbol{o}^{(t)}}L = \sum_t\bigtriangledown_{\boldsymbol{o}^{(t)}}L
 \\
-\bigtriangledown_\boldsymbol{b}L = \sum_t(\frac{\partial \boldsymbol{h}^{(t)}}{\partial \boldsymbol{b}})^T\bigtriangledown_{\boldsymbol{h}^{(t)}}L = \sum_t diag(1-(\boldsymbol{h}^{(t)})^2) \bigtriangledown_{\boldsymbol{h}^{(t)}}L
+\bigtriangledown_{\boldsymbol{b}}L = \sum_t(\frac{\partial \boldsymbol{h}^{(t)}}{\partial \boldsymbol{b}})^T\bigtriangledown_{\boldsymbol{h}^{(t)}}L = \sum_t diag(1-(\boldsymbol{h}^{(t)})^2) \bigtriangledown_{\boldsymbol{h}^{(t)}}L
 \\
-\bigtriangledown_\boldsymbol{V}L = \sum_t\sum_i(\frac{\partial L}{\partial o_i^{(t)}})\bigtriangledown_{\boldsymbol{V}^{(t)}}o_i^{(t)} = \sum_t (\bigtriangledown_{\boldsymbol{o}^{(t)}}L) \boldsymbol{h}^{(t)^T}
+\bigtriangledown_{\boldsymbol{V}}L = \sum_t\sum_i(\frac{\partial L}{\partial o_i^{(t)}})\bigtriangledown_{\boldsymbol{V}^{(t)}}o_i^{(t)} = \sum_t (\bigtriangledown_{\boldsymbol{o}^{(t)}}L) \boldsymbol{h}^{(t)^T}
 \\
-\bigtriangledown_\boldsymbol{W}L = \sum_t\sum_i(\frac{\partial L}{\partial h_i^{(t)}})\bigtriangledown_{\boldsymbol{W}^{(t)}}h_i^{(t)}
+\bigtriangledown_{\boldsymbol{W}}L = \sum_t\sum_i(\frac{\partial L}{\partial h_i^{(t)}})\bigtriangledown_{\boldsymbol{W}^{(t)}}h_i^{(t)}
 = \sum_t diag(1-(\boldsymbol{h}^{(t)})^2) (\bigtriangledown_{\boldsymbol{h}^{(t)}}L)\boldsymbol{h}^{(t-1)^T}
 \\
-\bigtriangledown_\boldsymbol{U}L = \sum_t\sum_i(\frac{\partial L}{\partial h_i^{(t)}})\bigtriangledown_{\boldsymbol{U}^{(t)}}h_i^{(t)}
+\bigtriangledown_{\boldsymbol{U}}L = \sum_t\sum_i(\frac{\partial L}{\partial h_i^{(t)}})\bigtriangledown_{\boldsymbol{U}^{(t)}}h_i^{(t)}
 = \sum_t diag(1-(\boldsymbol{h}^{(t)})^2) (\bigtriangledown_{\boldsymbol{h}^{(t)}}L)\boldsymbol{x}^{(t)^T}
 $$
 

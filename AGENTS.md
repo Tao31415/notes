@@ -41,6 +41,9 @@
 2. `layouts/_partials/scripts/math.html`
    - 从 OINK v1.9.1 同名 partial 复制并覆盖，给 `transform.ToMath` 增加 `"strict" "ignore"` 与 `"throwOnError" false`。
    - 原因：`content/dev/` 旧文中的 TeX 含全角中文标点、`\boldsymbol` 无花括号作下标等简写，KaTeX 严格模式会报 100+ 告警并回退为源码；放宽后 0 告警且构建期渲染为 KaTeX HTML/MathML。
+3. `layouts/_partials/landing/sections/algorithms.html` + `assets/css/project.css`
+   - 由 `data/home/zh.yaml` 中 `sections` 的 `partial: landing/sections/algorithms.html` 调用，渲染指向 `/notes/algorithms/` 的入口卡。
+   - 卡片内嵌纯 SVG/CSS 的动态最短路图（流动虚线、脉冲光点、节点扩散环），无外部脚本或 CDN，遵循 `prefers-reduced-motion`。文案与链接在 `data/home/zh.yaml` 的 `algorithms` 键中调整；样式在 `assets/css/project.css`（OINK 会自动在主题样式表之后加载）。
 
 ## 关键配置决策
 
@@ -94,6 +97,21 @@ content/blog/my-post/
 - 多页共用或需构建期处理的图放 `assets/images/...`，写 `![…](images/...)`；不需要处理的大图、下载物放 `static/images/...`，写 `![…](/images/...)`（主题量不到尺寸，必要时补 `width`/`height`）。尽量不用远程 URL，构建期不会下载或处理。
 - 始终填写替代文字 `![替代文字](...)`，只有纯装饰图才留空。
 - 封面图取 `images:` 第一项，或页面包内文件名含 `featured` / `cover`（其次 `thumbnail`）的图片；单篇不显示封面写 `images: []`。
+
+### 数学公式与 Mermaid {#math-and-mermaid}
+
+- 数学公式推荐 `$$…$$` 或 `\[…\]`（块级）、`\(…\)`（行内）；旧文的 `$…$` 行内也兼容。公式中的中文说明放进 `\text{…}`，避免全角标点与 `\boldsymbol` 不带花括号作下标等 KaTeX 不兼容写法。
+- `hugo.yml` 已开启 Goldmark `extensions.passthrough`；`layouts/_partials/scripts/math.html` 是站点自有覆盖，给 `transform.ToMath` 加了 `"strict" "ignore"` 与 `"throwOnError" false`，使旧文里的不规范 TeX 也能渲染而非整段回退为源码。
+- **构建 0 告警不代表公式都正确**：宽松模式下 KaTeX 把解析错误渲染成红色的 `<span class="katex-error" title="ParseError: …">`。发布前必须检查产物：
+
+  ```bash
+  hugo --cleanDestinationDir --gc --minify --environment production --printPathWarnings
+  grep -rlo 'katex-error' public --include='*.html'   # 应为空；有则列出文件
+  grep -rlo 'td-math-fallback' public --include='*.html' # 应为空
+  ```
+
+  也可在浏览器里搜红色错误文本，或核对含公式页面是否生成了 `katex` 节点。
+- Mermaid 用 ` ```mermaid ` 围栏，主题内置本地 `mermaid.min.js`，进入视口时按需加载并渲染 SVG（跟随深浅色重绘，无需 CDN）。需要 JavaScript；禁用 JS、打印、Markdown 与 RSS 输出显示源码块。检查时确认 HTML 含 `td-diagram--mermaid` 与 `data-td-mermaid-config`，并在浏览器滚动到图表处确认 `.td-diagram__stage` 内出现 `<svg>`。
 
 ## 参考
 

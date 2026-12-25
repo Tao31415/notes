@@ -1,0 +1,78 @@
+# AGENTS.md
+
+本仓库是独立的 Hugo 站点（Tao 的笔记），使用 OINK 主题，部署在 GitHub Pages：<https://tao31415.github.io/notes/>。面向 AI Agent 的约束与站点自有代码说明如下。
+
+## 环境约束（务必先读）
+
+- **Hugo 必须用 0.172.4**。OINK v1.9.1 依赖 Hugo 0.172 的内部模板字段；Homebrew 的 Hugo 0.173.0 会报 `.File.FileInfo.Meta.Module` / `.Current.PathSpec.BaseFs.StaticFs` 相关错误。本机已把 0.172.4 放在 `~/.local/bin/hugo`（PATH 最前），CI 也在 `.github/workflows/deploy.yml` 固定 `HUGO_VERSION: 0.172.4`。
+- **不要同时运行 `hugo serve` 与生产构建**。Hugo 0.172 的 serve 会把带 livereload 的开发态 HTML 写进 `public/`，其中 CSS 指向未发布的 `/notes/css/main.css`，与生产构建的指纹化 CSS 混在一起会让部分页面完全无样式。
+  - 预览：`hugo serve -d /tmp/hugo-dev`（独立输出目录，地址 <http://localhost:1313/notes/>）
+  - 构建：`export GOWORK=off HUGO_MODULE_WORKSPACE=off; hugo --cleanDestinationDir --gc --minify --environment production --printPathWarnings`
+  - 不要把 `HUGO_MODULE_REPLACEMENTS` 设为空字符串；空值会让 Hugo 报 `invalid module.replacements`。
+- 主题版本固定在 `go.mod` / `go.sum` 的 `github.com/pgsty/oink v1.9.1`，不跟踪 `main`。构建前可用 `hugo mod graph | grep github.com/pgsty/oink` 核对。
+
+## 目录结构
+
+| 路径 | 作用 |
+| --- | --- |
+| `hugo.yml` | 唯一站点配置：中文单语言、Goldmark（含数学 passthrough）、Slate 预设、深色模式、搜索、输出格式、OINK 模块导入 |
+| `go.mod` / `go.sum` | 固定 OINK v1.9.1 |
+| `data/home/zh.yaml` | 数据驱动首页：`hero` + 自定义 `latest-posts` 分区 |
+| `content/blog/` | 博客栏目（`_index.md` 定义 `type: blog` 与 `cascade`）；新文章放这里 |
+| `content/notes/` | Docs 阅读外壳栏目，当前仅保留 `_index.md`（顶栏未显示） |
+| `content/dev/` | 历史文章归档（`sidebar_root_for: self`，`type: blog`，卡片索引） |
+| `content/about.md` | 关于页（顶栏未显示，首页卡片也未显示） |
+| `content/_index.md` | 首页入口，仅标题与描述 |
+| `static/` | `favicon.ico`、`favicon-32x32.png`、`apple-touch-icon.png` |
+| `layouts/_partials/` | **站点自有代码**，见下节 |
+| `.github/workflows/deploy.yml` | GitHub Pages 自动构建与部署（push 到 `main`） |
+
+`.gitignore` 排除 `public/`、`resources/`、`.hugo_build.lock`、`.hugo_cache/`、`go.work*`、`.DS_Store`，不要提交这些产物。
+
+## 站点自有扩展（非主题代码）
+
+以下两个文件是本站点编写/覆盖的代码，升级 OINK 时需要复核，不要当成主题文件直接丢弃：
+
+1. `layouts/_partials/landing/sections/latest-posts.html`
+   - 由 `data/home/zh.yaml` 中 `sections` 的 `partial: landing/sections/latest-posts.html` 调用。
+   - 从 `content/blog/` 按 `date` 倒序取最新 N 篇（默认 3，排除草稿），组装 `items` 后复用 OINK 的 `landing/sections/cards.html` 渲染；无文章时不输出整个分区。
+   - 可调参数在 `data/home/zh.yaml` 的 `latest-posts` 键：`eyebrow`、`title`、`columns`、`limit`、`section`。
+2. `layouts/_partials/scripts/math.html`
+   - 从 OINK v1.9.1 同名 partial 复制并覆盖，给 `transform.ToMath` 增加 `"strict" "ignore"` 与 `"throwOnError" false`。
+   - 原因：`content/dev/` 旧文中的 TeX 含全角中文标点、`\boldsymbol` 无花括号作下标等简写，KaTeX 严格模式会报 100+ 告警并回退为源码；放宽后 0 告警且构建期渲染为 KaTeX HTML/MathML。
+
+## 关键配置决策
+
+- `markup.goldmark.extensions.passthrough`：Hugo 不继承主题 `markup`。开启块级 `$$…$$` / `\[…\]` 与行内 `\(…\)` / `$…$`（`$…$` 专为兼容旧文，`\(…\)` 为 OINK 推荐写法）。
+- `params.ui.sidebar_root_menu: false`：隐藏左侧栏分区下拉切换器；侧栏标题通过各栏目 `_index.md` 的 `sidebar_root_for: self` 随博客/归档变化。
+- `disableKinds: [RSS]` + `outputs.section` 去掉 `RSS`：全站关闭 RSS 与博客索引的 RSS 按钮。
+- `params.ui.preset: slate`，`preset_menu: [paper, slate, github, ink, news, terminal]`，`dark_mode: true`。
+- `params.offline_search: true`（`offline_search_index: content`）；`outputs` 为每个页面产出 `.md`、首页产出 `llms.txt`。
+- 顶栏菜单只保留「博客 / 归档 / GitHub」；「关于」「笔记」从菜单移除，页面文件与 `content/notes/` 外壳仍保留。
+
+## 新增博客文章
+
+放在 `content/blog/<name>.md`（或 `content/blog/<group>/<name>.md`），URL 为 `/notes/blog/<name>/`。`type: blog` 与 `author: Tao` 由 `content/blog/_index.md` 的 `cascade` 继承，无需在单篇重复写。
+
+```markdown
+---
+title: 文章标题
+date: 2026-12-25
+description: 一句话导语
+categories: [工程实践]
+tags: [后端, 数据库]
+---
+
+## 小节 {#section-id}
+
+正文……
+```
+
+- `date` 决定排序；草稿用 `draft: true`（预览需 `hugo serve -D -d /tmp/hugo-dev`）。
+- 标题建议写显式 `{#id}` 锚点；公式用 `$$…$$` / `\(…\)`，公式内中文文字放 `\text{…}`。
+- 卡片封面：front matter 加 `images: [/images/xxx.webp]`，或用页面包内文件名含 `featured` / `cover` 的图片。
+- 无需手工登记索引、侧栏、搜索或 `llms.txt`；首页最新 3 篇卡片也会自动更新。
+
+## 参考
+
+OINK 建站技能与文档：<https://oink.pgsty.com/skill.zh.md>、<https://oink.pgsty.com/zh/docs/>。

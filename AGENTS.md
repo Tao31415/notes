@@ -10,6 +10,7 @@
   - 构建：`export GOWORK=off HUGO_MODULE_WORKSPACE=off; hugo --cleanDestinationDir --gc --minify --environment production --printPathWarnings`
   - 不要把 `HUGO_MODULE_REPLACEMENTS` 设为空字符串；空值会让 Hugo 报 `invalid module.replacements`。
 - 主题版本固定在 `go.mod` / `go.sum` 的 `github.com/pgsty/oink v1.9.1`，不跟踪 `main`。构建前可用 `hugo mod graph | grep github.com/pgsty/oink` 核对。
+- 「算法」栏目不进入本仓库：CI 在构建前用 `actions/checkout` 把 `Tao31415/MIT-6.046J-Algorithms` 的 `main` 浅克隆到 `static/algorithms/`，并删除嵌套 `.git`（否则 Hugo 会把 ~100 MB 的 `.git` 复制进 `public/`）。本地预览需手动克隆一次到 `static/algorithms/`（已由 `.gitignore` 排除）。
 
 ## 目录结构
 
@@ -48,7 +49,7 @@
 - `disableKinds: [RSS]` + `outputs.section` 去掉 `RSS`：全站关闭 RSS 与博客索引的 RSS 按钮。
 - `params.ui.preset: slate`，`preset_menu: [paper, slate, github, ink, news, terminal]`，`dark_mode: true`。
 - `params.offline_search: true`（`offline_search_index: content`）；`outputs` 为每个页面产出 `.md`、首页产出 `llms.txt`。
-- 顶栏菜单只保留「博客 / 归档 / GitHub」；「关于」「笔记」从菜单移除，页面文件与 `content/notes/` 外壳仍保留。
+- 顶栏菜单为「博客 / 归档 / 算法 / GitHub」；「关于」「笔记」从菜单移除，页面文件与 `content/notes/` 外壳仍保留。「算法」菜单项 `url: algorithms/` 指向 CI 拉取的 `static/algorithms/index.html`。
 
 ## 新增博客文章
 

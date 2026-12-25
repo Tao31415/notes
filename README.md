@@ -22,6 +22,13 @@ hugo --cleanDestinationDir --gc --minify --environment production --printPathWar
 
 > 提示：不要同时运行 `hugo serve` 与生产构建；两者共用 `public/` 时会混写开发态与生产态 HTML，导致旧文章样式丢失。
 
+「算法」栏目的内容来自 [MIT-6.046J-Algorithms](https://github.com/Tao31415/MIT-6.046J-Algorithms)，由 CI 在构建时拉取到 `static/algorithms/`。本地预览如需打开该栏目，先执行一次：
+
+```bash
+git clone --depth 1 https://github.com/Tao31415/MIT-6.046J-Algorithms.git static/algorithms
+rm -rf static/algorithms/.git
+```
+
 ## 目录结构
 
 ```text

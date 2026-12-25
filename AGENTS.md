@@ -28,7 +28,7 @@
 | `layouts/_partials/` | **站点自有代码**，见下节 |
 | `.github/workflows/deploy.yml` | GitHub Pages 自动构建与部署（push 到 `main`） |
 
-`.gitignore` 排除 `public/`、`resources/`、`.hugo_build.lock`、`.hugo_cache/`、`go.work*`、`.DS_Store` 及 CI 拉取的 `static/{algorithms,boot-animation,jvm-animation,unkernel}/`，不要提交这些产物。
+`.gitignore` 排除 `public/`、`resources/`、`.hugo_build.lock`、`.hugo_cache/`、`go.work*`、`.DS_Store` 及 CI 拉取的 `static/{algorithms,boot-animation,jvm-animation}/`，不要提交这些产物。
 
 ## 站点自有扩展（非主题代码）
 

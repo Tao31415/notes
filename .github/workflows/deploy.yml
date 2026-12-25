@@ -69,24 +69,6 @@ jobs:
             find "static/$d" -mindepth 1 -maxdepth 1 \
               ! -name index.html ! -name css ! -name js -exec rm -rf {} +
           done
-      - name: Fetch unkernel minimal bundle
-        env:
-          GH_TOKEN: ${{ github.token }}
-          UNKERNEL_VERSION: 0.3.0-261211-8c60aa6
-        run: |
-          mkdir -p static/unkernel/distros
-          npm pack "unkernel@${UNKERNEL_VERSION}" --silent
-          tar -xzf "unkernel-${UNKERNEL_VERSION}.tgz" --strip-components=1 -C static/unkernel package/dist
-          rm "unkernel-${UNKERNEL_VERSION}.tgz"
-          rm -f static/unkernel/dist/node.mjs static/unkernel/dist/cli.mjs static/unkernel/dist/*.d.mts
-          gh release download "v${UNKERNEL_VERSION}" --repo pithings/unkernel \
-            --pattern 'alpine.erofs' --pattern 'distros.json' --dir static/unkernel/distros
-          npm install --no-save --prefix "${RUNNER_TEMP}/wterm" @wterm/dom@0.6.1 esbuild
-          printf 'import { WTerm } from "@wterm/dom";\nexport { WTerm };\n' > "${RUNNER_TEMP}/wterm/entry.js"
-          "${RUNNER_TEMP}/wterm/node_modules/.bin/esbuild" "${RUNNER_TEMP}/wterm/entry.js" \
-            --bundle --format=esm --target=es2022 --outfile=static/unkernel/dist/term.mjs
-          cp "${RUNNER_TEMP}/wterm/node_modules/@wterm/dom/src/terminal.css" static/unkernel/dist/term.css
-          cp .github/workflows/unkernel-index.html static/unkernel/index.html
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5

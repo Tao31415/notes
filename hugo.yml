@@ -17,6 +17,7 @@ languages:
         - { name: 博客, pageRef: /blog, weight: 20 }
         - { name: 归档, pageRef: /dev, weight: 40 }
         - { name: 算法, url: algorithms/, weight: 50 }
+        - { name: Linux, url: unkernel/, weight: 55 }
         - { name: GitHub, url: 'https://github.com/Tao31415', weight: 60 }
 
 # 三项 Goldmark 前置：OINK 的原生 Markdown 组件依赖它们

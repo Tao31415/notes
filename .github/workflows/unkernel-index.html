@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" data-bs-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unkernel · 浏览器里的 Linux</title>
+<link rel="stylesheet" href="./dist/term.css">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b1119; color: #e8eef6; font: 14px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }
+header { padding: 14px 20px; background: #111c29; border-bottom: 1px solid #26384c; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+header h1 { margin: 0; font-size: 15px; font-weight: 600; color: #7dd3fc; }
+header span { font-size: 12px; color: #94a3b8; }
+#status { margin-left: auto; font-size: 12px; color: #94a3b8; }
+main { padding: 16px 20px 32px; }
+#term { height: 68vh; background: #0f1824; border: 1px solid #26384c; border-radius: 10px; overflow: hidden; }
+#err { color: #fda4af; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>unkernel · Alpine Linux on WebAssembly</h1>
+  <span>纯浏览器本地运行 · 无后端 · 单核离线验证</span>
+  <span id="status">启动中…</span>
+</header>
+<main>
+  <div id="term"></div>
+  <div id="err"></div>
+</main>
+<script type="module">
+import { createKernel, checkSupport } from "./dist/web.mjs";
+import { WTerm } from "./dist/term.mjs";
+
+const status = document.getElementById("status");
+const err = document.getElementById("err");
+const term = new WTerm(document.getElementById("term"));
+await term.init();
+let vm;
+term.onData = (data) => vm?.write(data);
+
+const support = await checkSupport();
+if (!support.ok) {
+  status.textContent = "浏览器不支持 JSPI";
+  err.textContent = support.problems.join("\n");
+} else {
+  try {
+    vm = await createKernel({
+      distro: "./distros/alpine.erofs",
+      worker: false,
+      cpus: 1,
+      memoryMiB: 512,
+    });
+    vm.onOutput((bytes) => term.write(bytes));
+    status.textContent = "已启动 · 点击终端输入";
+    term.focus();
+    vm.exited.then((r) => { status.textContent = "已退出: " + r.kind; });
+  } catch (e) {
+    status.textContent = "启动失败";
+    err.textContent = String(e?.stack || e);
+  }
+}
+</script>
+</body>
+</html>

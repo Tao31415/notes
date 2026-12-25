@@ -74,6 +74,27 @@ tags: [后端, 数据库]
 - 卡片封面：front matter 加 `images: [/images/xxx.webp]`，或用页面包内文件名含 `featured` / `cover` 的图片。
 - 无需手工登记索引、侧栏、搜索或 `llms.txt`；首页最新 3 篇卡片也会自动更新。
 
+### 图片与页面包 {#images}
+
+单篇文章的本地图片用**页面包**：建 `content/blog/<name>/index.md`，把图片放在同一目录，Markdown 里用相对文件名引用：
+
+```text
+content/blog/my-post/
+├── index.md
+├── architecture.webp
+└── featured.webp        # 可选封面
+```
+
+```markdown
+![架构图](architecture.webp)
+{caption="请求从网关进入缓存层"}
+```
+
+- 页面包图片能被 OINK 读出固有尺寸（写入 `width`/`height` 避免跳版）、懒加载，并支持 `{caption=}`、`{width=}`、`{command="Fit" options="600x300"}` 等块级属性行（本站 `hugo.yml` 已打开所需 Goldmark 选项）。
+- 多页共用或需构建期处理的图放 `assets/images/...`，写 `![…](images/...)`；不需要处理的大图、下载物放 `static/images/...`，写 `![…](/images/...)`（主题量不到尺寸，必要时补 `width`/`height`）。尽量不用远程 URL，构建期不会下载或处理。
+- 始终填写替代文字 `![替代文字](...)`，只有纯装饰图才留空。
+- 封面图取 `images:` 第一项，或页面包内文件名含 `featured` / `cover`（其次 `thumbnail`）的图片；单篇不显示封面写 `images: []`。
+
 ## 参考
 
 OINK 建站技能与文档：<https://oink.pgsty.com/skill.zh.md>、<https://oink.pgsty.com/zh/docs/>。

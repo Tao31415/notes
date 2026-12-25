@@ -22,12 +22,13 @@ hugo --cleanDestinationDir --gc --minify --environment production --printPathWar
 
 > 提示：不要同时运行 `hugo serve` 与生产构建；两者共用 `public/` 时会混写开发态与生产态 HTML，导致旧文章样式丢失。
 
-「算法」栏目的内容来自 [MIT-6.046J-Algorithms](https://github.com/Tao31415/MIT-6.046J-Algorithms)，由 CI 在构建时拉取到 `static/algorithms/`。本地预览如需打开该栏目，先执行一次：
+「算法」栏目的内容来自 [MIT-6.046J-Algorithms](https://github.com/Tao31415/MIT-6.046J-Algorithms)，由 CI 在构建时拉取到 `static/algorithms/`。本地已有该仓库时，不需要复制或软链接到 `static/`，用仓库内已备好的本机配置 `hugo.local.yml`（已 gitignore）直接挂载即可：
 
 ```bash
-git clone --depth 1 https://github.com/Tao31415/MIT-6.046J-Algorithms.git static/algorithms
-rm -rf static/algorithms/.git
+hugo serve --config hugo.yml,hugo.local.yml -d /tmp/hugo-dev
 ```
+
+若没有本地仓库，也可手动克隆一次：`git clone --depth 1 https://github.com/Tao31415/MIT-6.046J-Algorithms.git static/algorithms && rm -rf static/algorithms/.git`。
 
 ## 目录结构
 

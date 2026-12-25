@@ -10,7 +10,7 @@
   - 构建：`export GOWORK=off HUGO_MODULE_WORKSPACE=off; hugo --cleanDestinationDir --gc --minify --environment production --printPathWarnings`
   - 不要把 `HUGO_MODULE_REPLACEMENTS` 设为空字符串；空值会让 Hugo 报 `invalid module.replacements`。
 - 主题版本固定在 `go.mod` / `go.sum` 的 `github.com/pgsty/oink v1.9.1`，不跟踪 `main`。构建前可用 `hugo mod graph | grep github.com/pgsty/oink` 核对。
-- 「算法」栏目不进入本仓库：CI 在构建前用 `actions/checkout` 把 `Tao31415/MIT-6.046J-Algorithms` 的 `main` 浅克隆到 `static/algorithms/`，并删除嵌套 `.git`（否则 Hugo 会把 ~100 MB 的 `.git` 复制进 `public/`）。本地预览需手动克隆一次到 `static/algorithms/`（已由 `.gitignore` 排除）。
+- 「算法」栏目不进入本仓库：CI 在构建前用 `actions/checkout` 把 `Tao31415/MIT-6.046J-Algorithms` 的 `main` 浅克隆到 `static/algorithms/`，并删除嵌套 `.git`（否则 Hugo 会把 ~100 MB 的 `.git` 复制进 `public/`）。本地预览用 `hugo.local.yml`（已 gitignore）通过 `module.mounts` 挂载本机仓库，命令为 `hugo serve --config hugo.yml,hugo.local.yml -d /tmp/hugo-dev`；不要直接把仓库软链接到 `static/`，Hugo 不会跟随 `static/` 下的软链接。
 
 ## 目录结构
 

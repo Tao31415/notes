@@ -4,5 +4,6 @@
 /.hugo_cache/
 .DS_Store
 /static/algorithms/
+/hugo.local.yml
 go.work
 go.work.sum

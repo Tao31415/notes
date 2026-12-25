@@ -1,0 +1,45 @@
+sections:
+  - hero
+  - type: latest-posts
+    partial: landing/sections/latest-posts.html
+
+latest-posts:
+  eyebrow: 最新文章
+  title: 最近写了什么
+  columns: 3
+  limit: 3
+
+hero:
+  align: center
+  eyebrow: Tao · 个人站点
+  title_lines:
+    - words: [{ text: "Code is cheap, show me your agent!" }]
+  actions:
+    - { label: 阅读博客, url: blog/, icon: fa-solid fa-blog, style: primary }
+    - { label: GitHub, url: 'https://github.com/Tao31415', external: true, style: ghost }
+
+cards:
+  eyebrow: 内容导航
+  title: 每样东西都有位置
+  columns: 2
+  items:
+    - title: 博客
+      meta: 工程实践
+      icon: fa-solid fa-blog
+      desc: 按日期发布的文章，涵盖后端、数据库与系统调优。
+      url: blog/
+    - title: 笔记
+      meta: 长期维护
+      icon: fa-solid fa-book-open
+      desc: 持续修订的技术笔记与备忘，按主题组织成册。
+      url: notes/
+    - title: 归档
+      meta: 历史文章
+      icon: fa-solid fa-box-archive
+      desc: 早年积累的 Android、音视频与机器学习文章归档。
+      url: dev/
+    - title: 关于
+      meta: 联系我
+      icon: fa-solid fa-user
+      desc: 个人简介、正在做的项目与联系方式。
+      url: about/

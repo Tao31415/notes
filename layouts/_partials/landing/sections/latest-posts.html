@@ -1,0 +1,25 @@
+{{- /* 站点自有分区：从 blog 栏目取最新 N 篇文章，复用 OINK 的 cards 分区渲染。 */ -}}
+{{- $page := .page -}}
+{{- $data := .data -}}
+{{- $limit := $data.limit | default 3 -}}
+{{- $section := $data.section | default "blog" -}}
+{{- $posts := where $page.Site.RegularPages "Section" $section -}}
+{{- $posts = where $posts "Draft" false -}}
+{{- $posts = first $limit ($posts.ByDate.Reverse) -}}
+{{- $items := slice -}}
+{{- range $posts -}}
+  {{- $items = $items | append (dict
+    "title" .Title
+    "meta" (.Date.Format "2006年1月2日")
+    "desc" .Description
+    "icon" "fa-solid fa-file-lines"
+    "url" .RelPermalink
+  ) -}}
+{{- end -}}
+{{- if not $items }}{{ return }}{{ end -}}
+{{- partial "landing/sections/cards.html" (dict
+  "page" $page
+  "data" (merge $data (dict "items" $items))
+  "id" $.id
+  "index" $.index
+) -}}

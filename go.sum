@@ -1,4 +1,2 @@
-github.com/adityatelange/hugo-PaperMod v0.0.0-20260308172054-10d3dcc0e05c h1:UYJTl/vtAFc1fMjhLNzhr9niW8TexCTkh0eAlAJdSRg=
-github.com/adityatelange/hugo-PaperMod v0.0.0-20260308172054-10d3dcc0e05c/go.mod h1:HCHxNMKYdGafUYjVV3ICiAqznZK2yH0iI53jqcDFDdQ=
-github.com/adityatelange/hugo-PaperMod v0.0.0-20261220134552-2ede2cdb9cdb h1:leuVVcPq9xGr54HLbnAFqIwjePdraYl5sEf529501/w=
-github.com/adityatelange/hugo-PaperMod v0.0.0-20261220134552-2ede2cdb9cdb/go.mod h1:sp5WH671pzcVNpWKveBQKlBfu6T9uvcBI/4B3BSojKw=
+github.com/pgsty/oink v1.9.1 h1:OmMQeSI4s5+BRxOQ5bz9gAGGre8FlJDo8b+QwR6pyQE=
+github.com/pgsty/oink v1.9.1/go.mod h1:0eYYr0O795X1Y/mqxaXdwu1DnGrb/CcSVLYidh5eTTo=
